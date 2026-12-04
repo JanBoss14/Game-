@@ -16,6 +16,7 @@ from .engine.textfx import painted
 from .mechanics.entity import EntityDirector
 from .mechanics.flashlight import Flashlight
 from .mechanics.hiding import Hiding
+from .mechanics.jumpscare import Jumpscare
 from .mechanics.player import CELL as PLAYER_CELL
 from .mechanics.player import Player
 from .mechanics.puzzles import make_puzzle
@@ -23,6 +24,7 @@ from .mechanics.unease import UneaseDirector
 from .ui.captions import Captions
 from .ui.dialogue_box import DialogueBox
 from .ui.hud import Hud
+from .ui.jumpscare import draw_jumpscare
 from .ui.menu import Menu
 from .ui.notebook import Notebook
 from .world.interactions import has_item, interact
@@ -76,6 +78,7 @@ class PlayScene(Scene):
         self.paused = None  # Menu pauzy
         self.show_controls = False
         self.gameover = None  # {"t", "line", "menu"}
+        self.scare = Jumpscare()  # zasłużone jumpscare'y (data/jumpscares.json)
         self.ending_t = None
         self.ending_kind = None
         self.mirror_hist: deque = deque(maxlen=90)
@@ -266,7 +269,11 @@ class PlayScene(Scene):
             return
         if obj.type == "mirror":
             dark = not self.flashlight.lit
-            if dark and "unease:lustro" in state.flags:
+            if dark and self.scare.trigger("mirror", state.flags):  # raz na grę: Widmo tuż za tobą
+                state.flags.add("unease:lustro")
+                self._say([texts["mirror_dark"]])
+                state.unease += 6
+            elif dark and "unease:lustro" in state.flags:
                 self._say([texts["mirror_dark"]])
                 state.unease += 3
             else:
@@ -328,6 +335,7 @@ class PlayScene(Scene):
     def _fuse_fail(self) -> None:
         self.flashlight.force_off(2.2)
         self.flash = 0.4
+        self.scare.trigger("fuse", self.app.state.flags)  # w błysku przepięcia: jej twarz
         self.app.state.unease += 8
         self._say([self.content.puzzles["bezpieczniki"].get("fail", "")])
         if self.room.entity:
@@ -345,6 +353,8 @@ class PlayScene(Scene):
         state.deaths += 1
         self.gameover = {"t": 0.0, "line": random.choice(self.content.texts["caught"]), "menu": None}
         self.hiding.spot = None
+        if self.scare.trigger("caught"):
+            self.gameover["t"] = -self.scare.cfg.get("dur", 1.0)  # najpierw twarz, potem ekran końca
         audio.play("caught", 1.0)
         for name in AMBIENT_SOUNDS:
             audio.loop(name, 0.0, 0.3)
@@ -383,9 +393,12 @@ class PlayScene(Scene):
         self.hud.update(dt)
         self.dialogue.update(dt)
         self.flash = max(0.0, self.flash - dt * 1.5)
+        self.scare.update(dt)
 
         if self.gameover:
             self._update_gameover(dt, inp)
+            return
+        if self.scare.active:  # nakładka jumpscare'a: gra stoi
             return
         if self.ending_t is not None:
             self.ending_t += dt
@@ -587,7 +600,7 @@ class PlayScene(Scene):
     def _update_gameover(self, dt: float, inp) -> None:
         go = self.gameover
         go["t"] += dt
-        self.entity.reach = min(1.0, go["t"] / 0.6)
+        self.entity.reach = max(0.0, min(1.0, go["t"] / 0.6))
         audio.loop("heartbeat", 0.0, 0.2)
         audio.loop("entity_breath", 0.0, 0.2)
         if go["t"] > 2.4 and go["menu"] is None:
@@ -683,6 +696,8 @@ class PlayScene(Scene):
             postfx.tint(surface, (0, 0, 0), int(255 * min(1.0, self.gameover["t"] / 0.75)))
         if self.ending_t is not None:
             postfx.tint(surface, (0, 0, 0), int(255 * min(1.0, self.ending_t / 2.0)))
+        if self.scare.active:
+            draw_jumpscare(surface, self.scare)
 
     def _build_light(self, cam: int, power: bool) -> None:
         lm = self.lightmap

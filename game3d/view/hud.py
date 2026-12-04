@@ -117,9 +117,50 @@ class Hud:
         # warstwa nakładek (notatnik, zagadki, pauza, złapanie)
         self.overlay = Entity(parent=self.root, z=-0.1)
         self.overlay_kind = None
+        # jumpscare: twarz Widma na wierzchu wszystkiego
+        self.scare_root = Entity(parent=self.root, z=-0.3)
+        self.scare_bg = rect(self.scare_root, -40, -20, 560, 320, (0, 0, 0), 0)
+        self.scare_faces = self._load_faces()
+        self.scare_face = rect(self.scare_root, 0, 0, 120, 136, (255, 255, 255), 255,
+                               self.scare_faces[0] if self.scare_faces else None, z=-0.01)
+        if not self.scare_faces:
+            self.scare_face.color = rgb((226, 228, 234))
+        self.scare_red = rect(self.scare_root, -40, -20, 560, 320, (120, 0, 0), 0, z=-0.02)
+        self.scare_flash = rect(self.scare_root, -40, -20, 560, 320, (255, 250, 235), 0, z=-0.03)
+        self.scare_root.enabled = False
         self.t = 0.0
 
     # --- pomocnicze -----------------------------------------------------------------------------
+
+    @staticmethod
+    def _load_faces():
+        from PIL import Image
+        path = ASSETS_DIR / "images" / "jumpscare_face.png"
+        if not path.exists():
+            return []
+        img = Image.open(path).convert("RGBA")
+        n = max(1, img.width // 120)
+        fw = img.width // n
+        return [P.custom(f"scare{i}", img.crop((i * fw, 0, i * fw + fw, img.height))) for i in range(n)]
+
+    def _update_scare(self, s):
+        look = s.scare.look()
+        self.scare_root.enabled = bool(look)
+        if not look:
+            return
+        self.scare_bg.color = rgb((0, 0, 0), 255 * look["dark"])
+        h = 270 * look["scale"]
+        w = h * 120 / 136
+        sh = look["shake"]
+        ox = math.sin(look["t"] * 97) * sh
+        oy = math.cos(look["t"] * 83) * sh * 0.6
+        self.scare_face.position = (X(240 - w / 2 + ox), Y(135 - h * 0.48 + oy), -0.01)
+        self.scare_face.scale = (S(w), S(h))
+        if self.scare_faces:
+            self.scare_face.texture = self.scare_faces[look["frame"] % len(self.scare_faces)]
+            self.scare_face.color = rgb((255, 255, 255), 255 * look["alpha"])
+        self.scare_red.color = rgb((120, 0, 0), 70 * look["red"] * look["alpha"])
+        self.scare_flash.color = rgb((255, 250, 235), 255 * look["flash"])
 
     def _clear_overlay(self):
         for c in list(self.overlay.children):
@@ -245,6 +286,7 @@ class Hud:
                 getattr(self, f"_build_{kind}")(s)
         if kind:
             getattr(self, f"_update_{kind}")(s)
+        self._update_scare(s)
 
     def _update_items(self, st):
         keys = [i for i in ("key_7", "fuse_a", "fuse_b", "fuse_c") if i in st.inventory]

@@ -17,5 +17,5 @@ Gra 2D psychological horror (side-scroller), Python 3.11+ i pygame-ce. Temat hac
 - Moduły komunikują się przez `GameState` i `EventBus`. Zmiana tego kontraktu lub schematów JSON = osobny PR uzgodniony z zespołem.
 - Git: gałęzie `a/<temat>`, `b/<temat>`, `c/<temat>`, małe PR do `main`, rebase przed merge. `main` zawsze działa.
 - Teksty dla gracza (notatki, dialogi, radio) po polsku. Rosyjskie napisy na ścianach renderujemy fontem z cyrylicą, a polskie tłumaczenie pokazujemy po obejrzeniu napisu.
-- Klimat: bez tanich jumpscare'ów. Postać jest widoczna i groźna tylko przy zgaszonej latarce.
+- Klimat: bez tanich jumpscare'ów. Jumpscare'y tylko „zasłużone” (`data/jumpscares.json`): złapanie, lustro po ciemku, przepięcie bezpieczników; zawsze po działaniu gracza, nigdy losowo. Postać jest widoczna i groźna tylko przy zgaszonej latarce.
 - Zakres: tylko to, co jest w `PLAN.md`. Nie dodajemy funkcji spoza zakresu.

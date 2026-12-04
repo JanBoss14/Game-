@@ -60,7 +60,7 @@ def test_caught_and_retry():
             break
     assert s.gameover, "Widmo nie złapało gracza w ciemności"
     deaths = b.st.deaths
-    b.wait(3.0)
+    b.wait(4.0)  # najpierw jumpscare (1 s), potem ekran złapania z menu
     assert s.gameover["menu"] is not None
     b.retry()
     assert b.st.deaths == deaths and b.s.gameover is None

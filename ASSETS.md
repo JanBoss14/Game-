@@ -30,6 +30,10 @@ Ilustracje do prologu filmowego (`data/prologue.json`), dowolny rozmiar 16:9 (gr
 `prolog_korytarz14.png`, `prolog_korytarz15.png`, `prolog_pokoj_okno.png`, `prolog_pokoj_szafa.png`.
 Panorama miasta, bloki i autobus są rysowane w kodzie.
 
+## Jumpscare (`assets/images/`)
+`jumpscare_face.png`: twarz Widma z bliska, 2 klatki 120x136 w jednym wierszu (240x136), przezroczyste tło.
+Dźwięk: `assets/audio/jumpscare.ogg`.
+
 ## Sprite'y postaci (`assets/sprites/`)
 | Plik | Komórka | Klatki (w jednym wierszu) | Razem |
 |---|---|---|---|

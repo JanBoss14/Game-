@@ -1,0 +1,8 @@
+{
+  "comment": "Zasłużone jumpscare'y: tylko w ciemności i tylko po działaniu gracza. dur: czas nakładki (gra stoi), lunge: czas wyskoku twarzy, once: raz na grę (flaga scare:<id>).",
+  "image": "jumpscare_face",
+  "frames": 2,
+  "caught": {"sound": "jumpscare", "volume": 1.0, "dur": 1.0, "lunge": 0.32, "once": false},
+  "mirror": {"sound": "jumpscare", "volume": 0.9, "dur": 0.85, "lunge": 0.22, "once": true},
+  "fuse": {"sound": "jumpscare", "volume": 0.8, "dur": 0.5, "lunge": 0.12, "once": true, "flash": true}
+}

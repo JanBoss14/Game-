@@ -119,7 +119,7 @@ def test_darkness_catch_and_checkpoint_retry():
             break
     assert b.sc.gameover, "Widmo nie złapało gracza w ciemności"
     assert b.st.deaths == 1
-    b.wait(3.0)
+    b.wait(4.0)  # najpierw jumpscare (1 s), potem ekran złapania z menu
     b.press("confirm", 3)
     sc = b.app.scene
     assert sc.__class__.__name__ == "PlayScene" and not sc.gameover

@@ -14,6 +14,7 @@ from game.engine.config import DATA_DIR
 from game.engine.events import EventBus
 from game.engine.state import GameState
 from game.mechanics.flashlight import Flashlight
+from game.mechanics.jumpscare import Jumpscare
 from game.mechanics.unease import UneaseDirector
 from game.world.interactions import has_item, interact
 from game.world.loader import load_content, load_rooms
@@ -223,6 +224,7 @@ class Session:
         self.paused: Menu | None = None
         self.show_controls = False
         self.gameover = None  # {"t", "line", "menu"}
+        self.scare = Jumpscare()  # zasłużone jumpscare'y (data/jumpscares.json)
         self.ending_t = None
         self.ending_kind = None
         self.request = None  # dla aplikacji: ("ending", kind) | ("retry",) | ("menu",) | ("quit",) | ("fullscreen",)
@@ -462,7 +464,11 @@ class Session:
             return
         if obj.type == "mirror":
             dark = not self.flashlight.lit
-            if dark and "unease:lustro" in st.flags:
+            if dark and self.scare.trigger("mirror", st.flags):  # raz na grę: Widmo tuż za tobą
+                st.flags.add("unease:lustro")
+                self.say([texts["mirror_dark"]])
+                st.unease += 6
+            elif dark and "unease:lustro" in st.flags:
                 self.say([texts["mirror_dark"]])
                 st.unease += 3
             else:
@@ -546,6 +552,7 @@ class Session:
     def _fuse_fail(self) -> None:
         self.flashlight.force_off(2.2)
         self.flash = 0.4
+        self.scare.trigger("fuse", self.state.flags)  # w błysku przepięcia: jej twarz
         self.shake = 0.4
         self.state.unease += 8
         self.say([self.content.puzzles["bezpieczniki"].get("fail", "")])
@@ -562,6 +569,8 @@ class Session:
         st = self.state
         st.deaths += 1
         self.gameover = {"t": 0.0, "line": random.choice(self.content.texts["caught"]), "menu": None}
+        if self.scare.trigger("caught"):
+            self.gameover["t"] = -self.scare.cfg.get("dur", 1.0)  # najpierw twarz, potem ekran końca
         if self.hide:
             self.player.hidden = False
             self.hide = None
@@ -597,7 +606,8 @@ class Session:
 
     @property
     def blocking_ui(self) -> bool:
-        return bool(self.puzzle or self.notebook.open or self.paused or self.gameover or self.ending_t is not None)
+        return bool(self.puzzle or self.notebook.open or self.paused or self.gameover or self.ending_t is not None
+                    or self.scare.active)
 
     def update(self, dt: float, inp) -> None:
         st = self.state
@@ -606,6 +616,7 @@ class Session:
         self.dialogue.update(dt)
         self.flash = max(0.0, self.flash - dt * 1.5)
         self.shake = max(0.0, self.shake - dt)
+        self.scare.update(dt)
         if self.card:
             self.card[2] += dt
             if self.card[2] > 5.0:
@@ -616,6 +627,8 @@ class Session:
 
         if self.gameover:
             self._update_gameover(dt, inp)
+            return
+        if self.scare.active:  # nakładka jumpscare'a: gra stoi
             return
         if self.ending_t is not None:
             self.ending_t += dt

@@ -274,6 +274,23 @@ def drip(seed=0):
 # dźwięki
 # --------------------------------------------------------------------------------------------
 
+def jumpscare_sound():
+    """Krzyk Widma: zgrzytliwy, opadający wrzask z szumem, uderzeniem basu i pogłosem (tylko własne ziarna)."""
+    sec = 1.6
+    t = t_axis(sec)
+    n = len(t)
+    env = np.minimum(1.0, t / 0.012) * np.exp(-np.maximum(0, t - 0.25) * 2.4)
+    voice = np.zeros(n)
+    for k, (f0, f1, amp) in enumerate(((980, 420, 0.5), (1240, 530, 0.35), (720, 300, 0.4), (1610, 700, 0.25))):
+        f = f0 + (f1 - f0) * (1 - np.exp(-t * 2.2)) + 18 * np.sin(2 * np.pi * (31 + k * 3) * t)
+        voice += saw(f) * amp
+    voice = band(voice, 300, 6000)
+    hiss = band(noise(sec, 900), 1500, 9000) * 0.55
+    scream = np.tanh((voice + hiss) * 2.5) * env
+    boom = np.concatenate([thump(0.6, 38, 2.5, 600, 901) * 1.6, np.zeros(n - int(0.6 * SR))])
+    return reverb(M(scream, boom), 1.4, 0.35)
+
+
 def build():
     S = {}
     S["step"] = M(thump(0.16, 65, 0.7, 2500, 1), click(0.05, 5000, 1500, 2) * 0.3)
@@ -392,6 +409,7 @@ def build():
     ring = sine(4100, 3.5) * np.exp(-t * 0.9) * 0.08
     S["caught"] = reverb(M(np.concatenate([boom, np.zeros(int(1.5 * SR))]), ring), 2.0, 0.5)
     t = t_axis(2.5)
+    S["jumpscare"] = jumpscare_sound()
     S["ending_sting"] = reverb((sine(55, 2.5) + 0.6 * sine(82.4, 2.5) + 0.3 * sine(130.8, 2.5)) * adsr(len(t), 1.2, 0.3, 0.8, 0.8), 2.0, 0.4)
 
     # ---- pętle ----

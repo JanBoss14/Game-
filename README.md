@@ -37,6 +37,12 @@ python tools/render_prologue.py prolog.mp4             # 1920x1080 (wymaga ffmpe
 python tools/render_prologue.py prolog.mp4 --scale 2   # 960x540, mniejszy plik
 ```
 
+## Jumpscare'y
+Trzy „zasłużone” momenty, w 2D i 3D, zawsze po działaniu gracza i w ciemności: złapanie przez Widmo (twarz rzuca się
+na ekran przed planszą złapania), spojrzenie w lustro przy zgaszonej latarce (raz na grę) i przepięcie przy złej
+kolejności bezpieczników (raz na grę). Ustawienia w `data/jumpscares.json`, twarz w `assets/images/jumpscare_face.png`,
+krzyk w `assets/audio/jumpscare.ogg`.
+
 ## Wersja 3D (eksperymentalna)
 Ta sama historia w pierwszej osobie, w stylu low-poly PS1 (Ursina/Panda3D). Pakiet `game3d/`, dane `data/rooms3d/`
 i `data/unease3d.json`; teksty, notatki, zagadki, dźwięki i font są wspólne z wersją 2D, która zostaje bez zmian.

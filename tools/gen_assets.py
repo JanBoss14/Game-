@@ -885,6 +885,59 @@ def entity_sheet() -> pygame.Surface:
     return sheet
 
 
+def jumpscare_face() -> pygame.Surface:
+    """Twarz Widma z bliska do jumpscare'a: 2 klatki 120x136 (usta otwarte / szerzej, oko jaśniej)."""
+    frames = []
+    for k in range(2):
+        s = surf(120, 136)
+        rnd = random.Random(77)
+        cx = 60
+        # włosy z tyłu: czarna masa szersza niż twarz, postrzępiony dół
+        pts = [(cx - 50, 136), (cx - 54, 70), (cx - 44, 20), (cx - 20, 2), (cx + 18, 0), (cx + 44, 16),
+               (cx + 54, 66), (cx + 50, 136)]
+        pygame.draw.polygon(s, BLACK, pts)
+        # twarz: wydłużony owal, cieniowany ku brzegom
+        for y in range(26, 124):
+            v = (y - 26) / 98
+            half = int(27 * math.sqrt(max(0.0, 1 - (2 * v - 0.9) ** 2)) + 3 * (1 - v))
+            for x in range(cx - half, cx + half + 1):
+                edge = abs(x - cx) / max(1, half)
+                c = shade(PALE, 1.0 - 0.45 * edge ** 2 - 0.12 * v)
+                if 0.52 < v < 0.78 and 0.42 < edge < 0.82 and (x + y) % 2 == 0:  # zapadnięte policzki
+                    c = shade(c, 0.8)
+                P(s, c, x, y)
+        # oczodoły: czarne, wielkie; w prawym czerwona źrenica
+        jaw = 4 * k
+        for ex, ey, w, h in ((cx - 15, 58, 16, 13), (cx + 14, 57, 17, 14)):
+            pygame.draw.ellipse(s, (40, 34, 40), (ex - w // 2 - 2, ey - h // 2 - 2, w + 4, h + 4))
+            pygame.draw.ellipse(s, (6, 4, 8), (ex - w // 2, ey - h // 2, w, h))
+        red = (150, 14, 14) if k == 0 else (220, 26, 22)
+        R(s, red, (cx + 13, 56, 4, 4))
+        P(s, (255, 120, 110), cx + 14, 56)
+        P(s, shade(red, 0.6), cx - 15, 59)
+        # czarne łzy spod oczu
+        for tx, ln in ((cx - 18, 26), (cx - 12, 18), (cx + 11, 22), (cx + 18, 30)):
+            L(s, (30, 24, 30), (tx, 64), (tx + rnd.choice((-1, 0, 1)), 64 + ln))
+        # nos: dwie szczeliny
+        P(s, shade(PALE, 0.5), cx - 2, 76)
+        P(s, shade(PALE, 0.5), cx + 2, 76)
+        # usta: rozwarte za szeroko, ciemna studnia, szare zęby u góry
+        mouth = pygame.Rect(cx - 10 - k * 2, 88, 20 + k * 4, 24 + jaw)
+        pygame.draw.ellipse(s, (60, 30, 34), mouth.inflate(4, 4))
+        pygame.draw.ellipse(s, (8, 4, 8), mouth)
+        for tx in range(mouth.x + 3, mouth.right - 3, 3):
+            R(s, (150, 146, 140), (tx, mouth.y + 2, 2, 3))
+        for tx in range(mouth.x + 5, mouth.right - 5, 3):
+            R(s, (110, 104, 100), (tx, mouth.bottom - 5, 2, 2))
+        # pasma włosów na twarzy (lewe oko prawie zasłonięte)
+        for sx, ex, top in ((cx - 26, cx - 24, 18), (cx - 21, cx - 14, 14), (cx - 16, cx - 9, 12),
+                            (cx - 9, cx - 6, 16), (cx + 22, cx + 27, 16), (cx + 27, cx + 31, 20)):
+            L(s, BLACK, (sx, top), (ex, 126 - rnd.randint(0, 30)), 2)
+        L(s, BLACK, (cx + 6, 14), (cx + 8, 48))
+        frames.append(outline(s, (6, 6, 10)))
+    return sheet(frames)
+
+
 # --------------------------------------------------------------------------------------------
 # rekwizyty
 # --------------------------------------------------------------------------------------------
@@ -1505,6 +1558,7 @@ def main():
     save(ending_bad(), "images", "ending_bad")
     save(player_sheet(), "sprites", "player")
     save(entity_sheet(), "sprites", "entity")
+    save(jumpscare_face(), "images", "jumpscare_face")
     save(door((110, 66, 50)), "sprites", "prop_door")
     save(door((110, 66, 50), "4"), "sprites", "prop_door_4")
     save(door((120, 70, 52), "5", ajar=True), "sprites", "prop_door_ajar")
