@@ -1,6 +1,5 @@
 {
   "id": "lazienka",
-  "bg": "bg_lazienka",
   "name": "Łazienka",
   "width": 480,
   "color": [
@@ -8,44 +7,78 @@
     64,
     68
   ],
+  "ambient": [
+    24,
+    32,
+    36
+  ],
+  "power_ambient": [
+    130,
+    145,
+    140
+  ],
+  "sound": "ambient_drip",
+  "subtitle": "Łazienka. Kapie z kranu, choć wody nie ma od trzech dni.",
+  "lamps": [
+    {
+      "x": 240,
+      "y": 40,
+      "r": 140
+    }
+  ],
+  "entity": {
+    "delay": 8
+  },
   "spawns": {
-    "from_sasiadka": 76
+    "from_sasiadka": 56
   },
   "doors": [
     {
-      "x": 60,
+      "x": 40,
       "to": "sasiadka",
       "spawn": "from_lazienka",
-      "label": "Mieszkanie sąsiadki"
+      "label": "Pokój pani Haliny"
     }
   ],
   "objects": [
     {
-      "id": "n06",
-      "type": "note",
-      "x": 160,
-      "label": "Kartka na lusterku",
-      "note": "n06"
-    },
-    {
-      "id": "lustro_lazienka",
-      "type": "examine",
-      "x": 280,
+      "id": "lustro",
+      "type": "mirror",
+      "x": 196,
+      "y": 168,
       "label": "Lustro",
-      "sprite": "prop_mirror",
-      "size": [
-        32,
-        48
-      ],
-      "y": 190,
       "text": "W lustrze widzisz siebie. Chyba."
     },
     {
-      "id": "fuse_a",
-      "type": "pickup",
-      "x": 400,
-      "label": "Bezpiecznik",
-      "item": "fuse_a"
+      "id": "szafka_lazienka",
+      "type": "container",
+      "x": 196,
+      "y": 220,
+      "size": [
+        40,
+        32
+      ],
+      "frames": 2,
+      "sprite": "prop_sink_cabinet",
+      "label": "Szafka pod umywalką",
+      "item": "fuse_a",
+      "text": "Za syfonem, owinięty taśmą izolacyjną: bezpiecznik. Czerwony."
+    },
+    {
+      "id": "n06",
+      "type": "note",
+      "x": 236,
+      "y": 150,
+      "label": "Kartka przy lustrze",
+      "note": "n06",
+      "layer": 2
+    },
+    {
+      "id": "zaslona_prysznic",
+      "type": "hide",
+      "x": 380,
+      "label": "Za zasłoną prysznica",
+      "sprite": "prop_shower"
     }
   ]
 }

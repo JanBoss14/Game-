@@ -1,23 +1,120 @@
 {
   "verbs": {
     "pickup": "Zabierz",
-    "note": "Podnieś",
-    "container": "Otwórz",
+    "note": "Przeczytaj",
+    "container": "Przeszukaj",
     "examine": "Zbadaj",
     "radio": "Posłuchaj",
     "hide_in": "Ukryj się",
     "hide_out": "Wyjdź",
-    "door": "Przejdź"
+    "door": "Przejdź",
+    "stairs_down": "Zejdź",
+    "stairs_up": "Wejdź",
+    "window": "Wyjrzyj",
+    "mirror": "Spójrz",
+    "graffiti": "Przeczytaj",
+    "fusebox": "Otwórz",
+    "ending": "Podejdź",
+    "code": "Wpisz kod"
   },
   "picked": "Zabrano: {name}.",
-  "container_found": "Wewnątrz: {name}.",
+  "container_found": "Znaleziono: {name}.",
   "container_empty": "W środku nic nie ma.",
-  "container_done": "Pusto.",
+  "container_done": "Już tu szukałeś.",
+  "container_locked": "Zamknięte.",
   "door_locked": "Zamknięte.",
-  "door_unlocked": "Otwarto drzwi: {name}.",
-  "notes_counter": "Notatki: {n}/{total}",
+  "door_unlocked": "Przekręcasz klucz: {name}.",
+  "translation": "Tłumaczenie: {pl}",
+  "radio_speaker": "RADIO",
+  "battery_hint": "[R] wymienia baterię w latarce, kiedy zacznie słabnąć.",
+  "battery_swapped": "Nowa bateria. Światło znowu jest białe.",
+  "battery_none": "Nie masz zapasowej baterii.",
+  "flashlight_dead": "Klik. Nic. Bateria jest pusta.",
+  "notes_counter": "{n}/{total}",
   "notebook_title": "Notatnik",
-  "notebook_empty": "Nie ma jeszcze żadnych notatek.",
+  "notebook_empty": "Nie masz jeszcze żadnych notatek.",
   "notebook_nav": "< A   {i}/{n}   D >",
-  "controls": "A/D ruch  E interakcja  Q ukryj się  Tab notatnik  F5 grafiki"
+  "notebook_items": "W kieszeniach",
+  "controls": "A/D ruch  Shift bieg  F latarka  R bateria  E akcja  Q ukryj  Tab notatnik",
+  "fusebox_missing": "Skrzynka bezpieczników. Trzy puste gniazda. Masz {n} z 3 bezpieczników.",
+  "fusebox_done": "Bezpieczniki siedzą w gniazdach. Skrzynka jest gorąca.",
+  "power_on": "Światło! W całym bloku zapalają się żarówki.",
+  "power_overload": "Huk. Żarówki pękają jedna po drugiej, latarka gaśnie. Elektrozamek siódemki trzasnął. Coś biegnie w twoją stronę: uciekaj (Shift) albo się schowaj!",
+  "mirror_dark": "W lustrze ktoś stoi tuż za tobą. Odwracasz się. Nikogo. Odbicie odwraca się wolniej niż ty.",
+  "mirror_light": "W lustrze widzisz siebie. Zmęczona twarz, para z ust.",
+  "ending_locked": "Na łóżku coś leży pod kocem. Coś małego. Oddycha.",
+  "hide_tip": "Ukryty jesteś bezpieczny. Wyjdź, dopiero kiedy odejdzie.",
+  "first_dark_tip": "W ciemności widać to, czego światło nie pokazuje. Ale nie tylko ty patrzysz.",
+  "caught": [
+    "Nie byłeś sam.",
+    "Ona zawsze stoi bliżej, niż myślisz.",
+    "Światło trzeba było oszczędzać.",
+    "Jesteś tu sam?"
+  ],
+  "gameover_retry": "Spróbuj ponownie",
+  "gameover_menu": "Menu główne",
+  "pause_title": "PAUZA",
+  "pause_resume": "Wróć do gry",
+  "pause_controls": "Sterowanie",
+  "pause_fullscreen": "Pełny ekran (F11)",
+  "pause_menu": "Menu główne",
+  "pause_quit": "Wyjdź z gry",
+  "menu_new": "Nowa gra",
+  "menu_controls": "Sterowanie",
+  "menu_quit": "Wyjście",
+  "menu_hint": "W/S wybór   Enter zatwierdź",
+  "controls_list": [
+    [
+      "A / D, strzałki",
+      "ruch"
+    ],
+    [
+      "Shift",
+      "bieg (głośniej)"
+    ],
+    [
+      "F",
+      "latarka"
+    ],
+    [
+      "R",
+      "wymiana baterii"
+    ],
+    [
+      "E",
+      "interakcja"
+    ],
+    [
+      "Q",
+      "ukryj się / wyjdź"
+    ],
+    [
+      "Tab",
+      "notatnik"
+    ],
+    [
+      "F11",
+      "pełny ekran"
+    ],
+    [
+      "Esc",
+      "pauza"
+    ]
+  ],
+  "intro": [
+    "Zima. Blok numer 12.",
+    "Trzeci dzień bez prądu.",
+    "Radio twierdzi, że wszystkich ewakuowano.",
+    "Twoja siostra wyszła w nocy sprawdzić, kto chodzi po klatce.",
+    "Nie wróciła."
+  ],
+  "tagline": "Czy na pewno jesteś tu sam?",
+  "credits": [
+    "Czy na pewno jestem tu sam?",
+    "horror o energii i ciemności",
+    "HackTheTopo · ILO",
+    "font: Pixelify Sans (SIL OFL)",
+    "grafika i dźwięk generowane proceduralnie",
+    "Dziękujemy za grę."
+  ]
 }

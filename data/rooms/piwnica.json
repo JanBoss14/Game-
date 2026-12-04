@@ -1,6 +1,5 @@
 {
   "id": "piwnica",
-  "bg": "bg_piwnica",
   "name": "Piwnica",
   "width": 960,
   "color": [
@@ -8,60 +7,132 @@
     40,
     46
   ],
+  "ambient": [
+    16,
+    18,
+    24
+  ],
+  "power_ambient": [
+    140,
+    128,
+    100
+  ],
+  "sound": "ambient_cellar",
+  "subtitle": "Piwnica. Tutaj blok oddycha.",
+  "lamps": [
+    {
+      "x": 150,
+      "y": 36,
+      "r": 140
+    },
+    {
+      "x": 450,
+      "y": 36,
+      "r": 150
+    },
+    {
+      "x": 760,
+      "y": 36,
+      "r": 140
+    }
+  ],
+  "entity": {
+    "delay": 7
+  },
   "spawns": {
-    "from_pralnia": 116,
-    "from_pokoj7": 836
+    "from_pralnia": 56,
+    "from_pokoj7": 896
   },
   "doors": [
     {
-      "x": 100,
+      "x": 40,
       "to": "pralnia",
       "spawn": "from_piwnica",
-      "label": "Pralnia"
+      "label": "Pralnia",
+      "sprite": "prop_door_metal",
+      "sound": "door_metal"
     },
     {
-      "x": 820,
+      "x": 880,
       "to": "pokoj7",
       "spawn": "from_piwnica",
       "label": "Drzwi nr 7",
+      "sprite": "prop_door7",
       "requires": "key_7",
-      "locked_text": "Drzwi nr 7. Zamknięte. Radio miało rację, żeby ich nie otwierać."
+      "locked_text": "Drzwi nr 7. Zamek na klucz i elektrozamek. Zza drzwi słychać oddech.",
+      "requires_flag": "door7_released",
+      "flag_text": "Klucz się obraca, ale elektrozamek trzyma. Bez prądu nie puści.",
+      "sound": "door7_open"
     }
   ],
   "objects": [
     {
-      "id": "fuse_c",
-      "type": "pickup",
-      "x": 220,
-      "label": "Bezpiecznik",
-      "item": "fuse_c"
-    },
-    {
       "id": "n09",
       "type": "note",
-      "x": 320,
+      "x": 140,
+      "y": 176,
       "label": "Nacięcia na ścianie",
-      "note": "n09"
-    },
-    {
-      "id": "skrzynka_piwnica",
-      "type": "examine",
-      "x": 440,
-      "label": "Skrzynka bezpieczników",
-      "sprite": "prop_fusebox",
+      "note": "n09",
+      "sprite": "obj_naciecia",
       "size": [
-        32,
-        40
-      ],
-      "text": "Skrzynka bezpieczników. Brakuje trzech."
+        26,
+        22
+      ]
     },
     {
       "id": "skrzynia_piwnica",
       "type": "container",
-      "x": 600,
+      "x": 240,
+      "size": [
+        36,
+        24
+      ],
+      "frames": 2,
+      "sprite": "prop_chest",
       "label": "Skrzynia",
-      "item": "key_7",
-      "text": "Ciężka pokrywa."
+      "item": "battery",
+      "text": "Ciężka pokrywa. W środku słoiki z ogórkami, świece i jedna bateria."
+    },
+    {
+      "id": "g_schemat",
+      "type": "graffiti",
+      "x": 360,
+      "y": 136,
+      "size": [
+        150,
+        20
+      ],
+      "label": "Świecący napis",
+      "graffiti": "schemat",
+      "visibility": "dark"
+    },
+    {
+      "id": "skrzynka",
+      "type": "fusebox",
+      "x": 418,
+      "y": 200,
+      "label": "Skrzynka bezpieczników",
+      "puzzle": "bezpieczniki"
+    },
+    {
+      "id": "g_nie_sam",
+      "type": "graffiti",
+      "x": 150,
+      "y": 100,
+      "size": [
+        180,
+        30
+      ],
+      "label": "Świeży napis",
+      "graffiti": "nie_sam",
+      "visibility": "power"
+    },
+    {
+      "id": "komorka",
+      "type": "hide",
+      "x": 650,
+      "label": "Komórka lokatorska",
+      "sprite": "prop_cage"
     }
   ]
 }

@@ -1,42 +1,42 @@
 {
   "n01": {
     "title": "Kartka na stole",
-    "text": "Nie mogłam Cię dobudzić. Radio mówi, że wszyscy wyszli, ale na klatce słyszałam kroki. Sprawdzę i wrócę. Nie ruszaj się stąd. — K."
+    "text": "Nie mogłam Cię dobudzić. Prądu nie ma trzeci dzień, radio mówi, że wszystkich ewakuowali. Ale na klatce ktoś chodzi. Idę sprawdzić, kto został.\n\nNie gaś latarki bez potrzeby. I nie wierz, jeśli ktoś powie, że jesteś sam.\n\nK."
   },
   "n02": {
-    "title": "Lista zakupów",
-    "text": "chleb, świece, baterie (dużo!), zapałki. Na dole znowu nie ma światła. Ktoś zakręcił bezpieczniki."
+    "title": "Kartka na lodówce",
+    "text": "KUPIĆ: baterie (DUŻO!), świece, zapałki, chleb.\n\nPan Wiktor mówi, że ktoś wykręca bezpieczniki z piwnicy i chowa je po mieszkaniach. Komu zależy na ciemności?"
   },
   "n03": {
     "title": "Ogłoszenie administracji",
-    "text": "Mieszkańcy! W związku z awarią budynek zostanie opróżniony do piątku. Piwnica i pomieszczenie nr 7 są nieczynne. Nie schodzić."
+    "text": "MIESZKAŃCY BLOKU 12!\n\nZ powodu awarii sieci budynek zostanie ewakuowany. Zakaz wstępu do piwnicy i pomieszczenia nr 7.\n\nZamek do piwnicy przestawiono na kod: data ostatniego przeglądu.\n\nAdministracja"
   },
   "n04": {
-    "title": "Zapiski sąsiadki",
-    "text": "Ona znowu stoi na korytarzu, kiedy gaszę światło. Przy świetle jej nie ma. Mówię sobie, że to nerwy."
+    "title": "Zeszyt pani Haliny",
+    "text": "Kiedy gaszę światło, na korytarzu stoi dziewczyna. Kiedy zapalam, nikogo nie ma.\n\nWiktor mówi, że to Kasia spod czwórki. Ale Kasia jest u siebie, słyszę ją przez ścianę.\n\nTo kto stoi na korytarzu?"
   },
   "n05": {
     "title": "Kartka przy telefonie",
-    "text": "Dzwonił ktoś z dołu. Powiedział, że jest sam. Ale w słuchawce słychać było jeszcze kogoś."
+    "text": "Zadzwonił telefon, chociaż linie są zerwane.\n\nKtoś z piwnicy powiedział, że jest tam sam. W tle drugi głos powtarzał każde jego słowo. Z opóźnieniem. Jak echo, które się uczy."
   },
   "n06": {
-    "title": "Kartka na lusterku",
-    "text": "Nie patrz za długo. Czasem odbicie nie robi tego, co Ty."
+    "title": "Kartka przy lustrze",
+    "text": "Nie patrz w lustro po ciemku.\n\nOdbicie się spóźnia. A raz zobaczyłam w nim kogoś za sobą. Odwróciłam się: nikogo. Spojrzałam znowu: stał bliżej."
   },
   "n07": {
-    "title": "Kartka w pralni",
-    "text": "Ktoś tu pierze w nocy. Rano wszystko mokre, a drzwi zamknięte od środka."
+    "title": "Kartka na pralce",
+    "text": "Ktoś pierze tu nocą. Rano wszystko mokre, a w bębnie dziecięce rękawiczki.\n\nNikt w bloku nie ma już małych dzieci. Od dawna."
   },
   "n08": {
     "title": "Notatka konserwatora",
-    "text": "Bezpieczniki są trzy. Kolejność: czerwony, niebieski, żółty. Włożone w złej kolejności otworzą coś, co powinno zostać zamknięte."
+    "text": "Bezpieczniki: trzy, kolorowe. Kolejność namalowałem na ścianie w piwnicy farbą fosforyzującą. Przy latarce jej nie widać. ZGAŚ ŚWIATŁO I PATRZ.\n\nZła kolejność = przepięcie. A przy przepięciu ONA przychodzi pierwsza.\n\nS. Wiktor, konserwator"
   },
   "n09": {
     "title": "Nacięcia na ścianie",
-    "text": "Zamknęliśmy ją w siódemce, żeby było bezpiecznie. Nikt nie chciał słuchać, co mówi przez drzwi."
+    "text": "Zamknęliśmy dziewczynę w siódemce. Dla jej dobra. Dla naszego.\n\nW ciemności za nią zawsze stał ktoś drugi. Nie umieliśmy powiedzieć, które z nich jest prawdziwe.\n\nW. H. S."
   },
   "n10": {
     "title": "Kartka z pokoju nr 7",
-    "text": "Siostra nigdy stąd nie wyszła. Nigdy nie było tu pusto."
+    "text": "Jeśli to czytasz, to przyszedłeś. Wiedziałam.\n\nNie wierz radiu. Ono mówi głosem tego, kto stoi najbliżej. Ciemność też ma swój głos.\n\nNigdy nie byłeś tu sam. Ja też nie."
   }
 }

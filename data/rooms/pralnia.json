@@ -1,6 +1,5 @@
 {
   "id": "pralnia",
-  "bg": "bg_pralnia",
   "name": "Pralnia",
   "width": 960,
   "color": [
@@ -8,61 +7,149 @@
     56,
     66
   ],
+  "ambient": [
+    24,
+    28,
+    36
+  ],
+  "power_ambient": [
+    130,
+    140,
+    150
+  ],
+  "sound": "ambient_cellar",
+  "subtitle": "Pralnia w suterenie. Pachnie mokrym betonem.",
+  "lamps": [
+    {
+      "x": 200,
+      "y": 40,
+      "r": 140
+    },
+    {
+      "x": 520,
+      "y": 40,
+      "r": 140
+    },
+    {
+      "x": 800,
+      "y": 40,
+      "r": 140
+    }
+  ],
+  "entity": {
+    "delay": 8
+  },
   "spawns": {
-    "from_klatka": 116,
-    "from_piwnica": 836
+    "from_klatka": 76,
+    "from_piwnica": 876
   },
   "doors": [
     {
-      "x": 100,
+      "x": 60,
       "to": "klatka",
       "spawn": "from_pralnia",
-      "label": "Klatka schodowa"
+      "label": "Schody na górę",
+      "kind": "stairs_up",
+      "sprite": "prop_stairs_up",
+      "sound": "stairs"
     },
     {
-      "x": 820,
+      "x": 860,
       "to": "piwnica",
       "spawn": "from_pralnia",
-      "label": "Piwnica",
-      "requires": "key_cellar",
-      "locked_text": "Drzwi do piwnicy są zamknięte na klucz."
+      "label": "Drzwi do piwnicy",
+      "sprite": "prop_door_metal",
+      "puzzle": "zamek_piwnica",
+      "sound": "door_metal"
     }
   ],
   "objects": [
     {
       "id": "n07",
       "type": "note",
-      "x": 220,
-      "label": "Kartka w pralni",
+      "x": 176,
+      "y": 178,
+      "label": "Kartka na pralce",
       "note": "n07"
     },
     {
       "id": "kosz_pralnia",
       "type": "container",
-      "x": 330,
+      "x": 270,
+      "size": [
+        28,
+        24
+      ],
+      "frames": 2,
+      "sprite": "prop_basket",
       "label": "Kosz na pranie",
       "item": "battery",
-      "text": "Wilgotne ubrania. Coś twardego na dnie."
+      "text": "Wilgotne ubrania. Dziecięce rękawiczki. Coś twardego na dnie."
+    },
+    {
+      "id": "g_widzi",
+      "type": "graffiti",
+      "x": 300,
+      "y": 120,
+      "size": [
+        150,
+        20
+      ],
+      "label": "Napis nad koszem",
+      "graffiti": "widzi"
     },
     {
       "id": "fuse_b",
       "type": "pickup",
-      "x": 450,
-      "label": "Bezpiecznik",
-      "item": "fuse_b"
+      "x": 428,
+      "label": "Coś w kratce odpływu",
+      "item": "fuse_b",
+      "text": "W kratce odpływu tkwi bezpiecznik. Niebieski. Ktoś próbował go spłukać."
     },
     {
       "id": "n08",
       "type": "note",
-      "x": 560,
+      "x": 520,
+      "y": 166,
       "label": "Notatka konserwatora",
       "note": "n08"
     },
     {
-      "id": "pralka_pralnia",
+      "id": "pralki",
       "type": "hide",
-      "x": 680,
-      "label": "Za pralkami"
+      "x": 640,
+      "label": "Za stertą pralek",
+      "sprite": "prop_washer_stack"
+    },
+    {
+      "id": "frania",
+      "type": "examine",
+      "x": 730,
+      "size": [
+        30,
+        40
+      ],
+      "label": "Pralka „Frania”",
+      "text": "Pralka wirnikowa. Bęben pełen mokrych ubrań. Woda jest ciepła.",
+      "variants": [
+        {
+          "flag": "unease:pralka",
+          "text": "Wirnik się kręci. Bez prądu. W wodzie wiruje dziecięca rękawiczka."
+        }
+      ]
+    },
+    {
+      "id": "okienko_pralnia",
+      "type": "window",
+      "x": 390,
+      "y": 82,
+      "size": [
+        40,
+        22
+      ],
+      "sprite": "obj_okienko",
+      "label": "Okienko pod sufitem",
+      "text": "Okienko na poziomie śniegu. Ktoś przetarł szybę od zewnątrz. Odcisk dłoni jest mały."
     }
   ]
 }

@@ -1,0 +1,52 @@
+{
+  "dzien": {
+    "ru": "СНАЧАЛА ДЕНЬ, ПОТОМ МЕСЯЦ",
+    "pl": "Najpierw dzień, potem miesiąc.",
+    "color": [
+      176,
+      52,
+      44
+    ]
+  },
+  "radio": {
+    "ru": "НЕ ВЕРЬ РАДИО",
+    "pl": "Nie wierz radiu.",
+    "color": [
+      208,
+      206,
+      196
+    ],
+    "comment": "Kreda. Dziecięce, krzywe litery."
+  },
+  "widzi": {
+    "ru": "ОНА ВИДИТ ТЕБЯ В ТЕМНОТЕ",
+    "pl": "Ona widzi cię w ciemności.",
+    "color": [
+      190,
+      60,
+      50
+    ]
+  },
+  "schemat": {
+    "ru": "ЖЁЛТЫЙ · КРАСНЫЙ · СИНИЙ",
+    "pl": "Żółty, czerwony, niebieski.",
+    "color": [
+      150,
+      255,
+      170
+    ],
+    "phosphor": true,
+    "comment": "Farba fosforyzująca. W świetle latarki zupełnie jej nie widać."
+  },
+  "nie_sam": {
+    "ru": "ТЫ НЕ ОДИН",
+    "pl": "Nie jesteś sam.",
+    "color": [
+      190,
+      28,
+      28
+    ],
+    "comment": "Napis jest świeży. Farba jeszcze cieknie. Ktoś pisał go, kiedy było ciemno. Obok ciebie.",
+    "size": 20
+  }
+}

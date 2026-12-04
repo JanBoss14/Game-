@@ -1,0 +1,174 @@
+[
+  {
+    "id": "klatka_glimpse",
+    "type": "glimpse",
+    "room": "klatka",
+    "trigger": "tick",
+    "after": 1.6,
+    "chance": 100,
+    "seconds": 2.6,
+    "offset": 330,
+    "sound": "power_flicker",
+    "unease": 6,
+    "gap": 10,
+    "caption": "Latarka gaśnie. Na końcu korytarza ktoś stoi."
+  },
+  {
+    "id": "kubek",
+    "type": "set_flag",
+    "room": "mieszkanie",
+    "trigger": "enter",
+    "requires": [
+      "visited:sasiadka"
+    ],
+    "unease": 2
+  },
+  {
+    "id": "okno_slady",
+    "type": "set_flag",
+    "room": "mieszkanie",
+    "trigger": "enter",
+    "requires": [
+      "taken:fuse_a"
+    ],
+    "unease": 2
+  },
+  {
+    "id": "radio_samo",
+    "type": "sound",
+    "room": "mieszkanie",
+    "trigger": "tick",
+    "after": 2.0,
+    "chance": 100,
+    "requires": [
+      "visited:pralnia"
+    ],
+    "sound": "radio_burst",
+    "x": 346,
+    "volume": 0.9,
+    "caption": "Radio włącza się samo: «...jesteś sam... jesteś sam... jesteś...»"
+  },
+  {
+    "id": "kroki",
+    "type": "steps_behind",
+    "trigger": "stop",
+    "min_unease": 4,
+    "chance": 0.55,
+    "once": false,
+    "cooldown": 45,
+    "sound": "steps_behind",
+    "caption": "Ktoś zrobił jeszcze dwa kroki. Po tobie."
+  },
+  {
+    "id": "kroki_ciemno",
+    "type": "steps_behind",
+    "trigger": "stop",
+    "light": "off",
+    "min_unease": 12,
+    "chance": 0.8,
+    "once": false,
+    "cooldown": 35,
+    "sound": "steps_behind",
+    "caption": "Kroki. Za plecami. Zatrzymują się razem z tobą."
+  },
+  {
+    "id": "szept",
+    "type": "sound",
+    "trigger": "tick",
+    "light": "off",
+    "min_unease": 16,
+    "chance": 0.035,
+    "once": false,
+    "cooldown": 70,
+    "sound": "whisper",
+    "caption": "(szept tuż przy uchu) ...nie odwracaj się..."
+  },
+  {
+    "id": "telefon",
+    "type": "sound",
+    "room": "sasiadka",
+    "trigger": "tick",
+    "after": 5,
+    "chance": 0.4,
+    "requires": [
+      "taken:n05"
+    ],
+    "sound": "phone_ring",
+    "x": 394,
+    "caption": "Martwy telefon dzwoni. Jeden raz."
+  },
+  {
+    "id": "lustro",
+    "type": "set_flag",
+    "room": "lazienka",
+    "trigger": "tick",
+    "light": "off",
+    "after": 1.5,
+    "chance": 100,
+    "sound": "mirror_hum",
+    "unease": 5,
+    "caption": "Coś poruszyło się w lustrze."
+  },
+  {
+    "id": "pralka",
+    "type": "sound",
+    "room": "pralnia",
+    "trigger": "enter",
+    "requires": [
+      "taken:fuse_b"
+    ],
+    "sound": "washer_spin",
+    "x": 745,
+    "caption": "Za tobą rusza wirnik pralki. Bez prądu."
+  },
+  {
+    "id": "pukanie",
+    "type": "sound",
+    "room": "piwnica",
+    "trigger": "tick",
+    "after": 5,
+    "chance": 0.25,
+    "sound": "knock",
+    "x": 896,
+    "caption": "Trzy stuknięcia. Od środka siódemki."
+  },
+  {
+    "id": "drzwi_mieszkanie",
+    "type": "sound",
+    "room": "klatka",
+    "trigger": "tick",
+    "after": 3,
+    "chance": 0.08,
+    "requires": [
+      "visited:pralnia"
+    ],
+    "sound": "door_creak",
+    "x": 96,
+    "caption": "Drzwi twojego mieszkania skrzypią. Od środka."
+  },
+  {
+    "id": "peek",
+    "type": "peek",
+    "trigger": "tick",
+    "light": "on",
+    "min_unease": 18,
+    "chance": 0.025,
+    "once": false,
+    "cooldown": 80,
+    "distance": 185,
+    "seconds": 0.16,
+    "unease": 2
+  },
+  {
+    "id": "oddech",
+    "type": "sound",
+    "trigger": "tick",
+    "light": "off",
+    "min_unease": 28,
+    "chance": 0.03,
+    "once": false,
+    "cooldown": 60,
+    "sound": "breath_close",
+    "caption": "Ktoś oddycha. Nie ty."
+  }
+]

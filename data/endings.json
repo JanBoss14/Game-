@@ -1,0 +1,30 @@
+{
+  "threshold": 6,
+  "good": {
+    "title": "ZAKOŃCZENIE: ŚWIATŁO",
+    "scene": "good",
+    "pages": [
+      "Na łóżku, pod kocem, siedzi Kasia. Żywa. Zziębnięta, z rozładowaną latarką w dłoniach.",
+      "— Nie świeć mi w oczy — szepcze. — Ona wtedy odchodzi. A potem zawsze wraca.",
+      "Sąsiedzi zamknęli ją tu pierwszej nocy blackoutu. W ciemności widzieli za nią drugą postać. Uznali, że to Kasia ją przyprowadziła.",
+      "A potem uciekli autobusem i zostawili was obie. Ją i tę drugą.",
+      "Teraz wiesz wszystko, co zapisali. Wiesz, czego się bać. I wiesz, że światło trzeba oszczędzać.",
+      "Bierzesz ją za rękę. W latarce zostało trochę prądu. Wystarczy na schody.",
+      "Na śniegu przed blokiem zostają dwie pary śladów.",
+      "I trzecia. Bliżej, niż byś chciał."
+    ]
+  },
+  "bad": {
+    "title": "ZAKOŃCZENIE: SIÓDEMKA",
+    "scene": "bad",
+    "pages": [
+      "Łóżko jest puste. Pościel jeszcze ciepła.",
+      "Za tobą zamykają się drzwi. Zgrzyt klucza. Tego samego, który masz w kieszeni. Przecież masz go w kieszeni.",
+      "Radio na korytarzu odzywa się twoim głosem: «Budynek jest pusty. Jestem tu sam.»",
+      "Latarka gaśnie.",
+      "Teraz to ty stoisz w ciemności. Za plecami kogoś, kto jeszcze nie wie, że nie jest sam.",
+      "I czekasz, aż zgasi światło."
+    ]
+  },
+  "hint_bad": "Zebrane notatki: {n}/{total}. Do prawdy potrzeba co najmniej {need}."
+}

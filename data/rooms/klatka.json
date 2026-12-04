@@ -1,6 +1,5 @@
 {
   "id": "klatka",
-  "bg": "bg_klatka",
   "name": "Klatka schodowa",
   "width": 960,
   "color": [
@@ -8,57 +7,127 @@
     60,
     58
   ],
+  "ambient": [
+    22,
+    28,
+    32
+  ],
+  "power_ambient": [
+    128,
+    140,
+    120
+  ],
+  "sound": "ambient_stairs",
+  "subtitle": "Klatka schodowa, drugie piętro.",
+  "lamps": [
+    {
+      "x": 250,
+      "y": 36,
+      "r": 130
+    },
+    {
+      "x": 640,
+      "y": 36,
+      "r": 130
+    }
+  ],
+  "entity": {
+    "delay": 9
+  },
   "spawns": {
-    "from_mieszkanie": 116,
-    "from_sasiadka": 456,
-    "from_pralnia": 836
+    "from_mieszkanie": 96,
+    "from_sasiadka": 436,
+    "from_pralnia": 876
   },
   "doors": [
     {
-      "x": 100,
+      "x": 80,
       "to": "mieszkanie",
       "spawn": "from_klatka",
-      "label": "Twoje mieszkanie"
+      "label": "Mieszkanie nr 4 (twoje)",
+      "sprite": "prop_door_4"
     },
     {
-      "x": 440,
+      "x": 420,
       "to": "sasiadka",
       "spawn": "from_klatka",
-      "label": "Mieszkanie sąsiadki"
+      "label": "Mieszkanie nr 5 (pani Halina)",
+      "sprite": "prop_door_ajar"
     },
     {
-      "x": 820,
+      "x": 860,
       "to": "pralnia",
       "spawn": "from_klatka",
-      "label": "Pralnia (na dół)"
+      "label": "Schody w dół",
+      "kind": "stairs_down",
+      "sprite": "prop_stairs_down",
+      "sound": "stairs"
     }
   ],
   "objects": [
     {
       "id": "n03",
       "type": "note",
-      "x": 260,
-      "label": "Ogłoszenie",
-      "note": "n03"
+      "x": 176,
+      "y": 172,
+      "label": "Ogłoszenie na tablicy",
+      "note": "n03",
+      "sprite": "obj_ogloszenie",
+      "size": [
+        18,
+        22
+      ]
+    },
+    {
+      "id": "g_dzien",
+      "type": "graffiti",
+      "x": 236,
+      "y": 128,
+      "size": [
+        130,
+        20
+      ],
+      "label": "Napis na ścianie",
+      "graffiti": "dzien"
+    },
+    {
+      "id": "licznik",
+      "type": "examine",
+      "x": 384,
+      "y": 150,
+      "size": [
+        24,
+        30
+      ],
+      "label": "Licznik prądu",
+      "text": "Licznik prądu mieszkania nr 4. Tarcza stoi. Plomba zerwana, a ktoś wydrapał obok strzałkę w dół i cyfrę 7."
     },
     {
       "id": "wneka_klatka",
       "type": "hide",
-      "x": 600,
-      "label": "Wnęka za skrzynkami"
+      "x": 540,
+      "label": "Wnęka za skrzynkami",
+      "sprite": "prop_mailboxes"
     },
     {
-      "id": "napis_klatka",
-      "type": "examine",
-      "x": 700,
-      "label": "Napis na ścianie",
-      "sprite": "prop_wall",
+      "id": "g_radio",
+      "type": "graffiti",
+      "x": 600,
+      "y": 118,
       "size": [
-        64,
-        32
+        110,
+        20
       ],
-      "y": 130,
-      "text": "СНАЧАЛА ДЕНЬ, ПОТОМ МЕСЯЦ.\nNajpierw dzień, potem miesiąc."
+      "label": "Napis kredą",
+      "graffiti": "radio"
+    },
+    {
+      "id": "okno_klatka",
+      "type": "window",
+      "x": 736,
+      "y": 150,
+      "label": "Okno na półpiętrze",
+      "text": "Na dole stoi autobus ewakuacyjny. Pusty. Drzwi otwarte, silnik zgaszony. Wycieraczki wciąż chodzą."
     }
   ]
 }

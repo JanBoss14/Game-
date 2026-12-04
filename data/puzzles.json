@@ -1,0 +1,20 @@
+{
+  "zamek_piwnica": {
+    "type": "code",
+    "code": "1704",
+    "title": "Zamek szyfrowy: piwnica",
+    "hint": "Pod klawiaturą ktoś wydrapał: ДД.ММ",
+    "success": "Zamek szczęka. Drzwi do piwnicy ustępują z jękiem."
+  },
+  "bezpieczniki": {
+    "type": "fuses",
+    "order": [
+      "fuse_c",
+      "fuse_a",
+      "fuse_b"
+    ],
+    "title": "Skrzynka bezpieczników: blok 12",
+    "success": "Dźwignia opada. Gdzieś w ścianach coś buczy, coraz głośniej...",
+    "fail": "Trzask. Iskry. Bezpieczniki wyskakują z gniazd, a latarka gaśnie. W ciemności ktoś już stoi."
+  }
+}
