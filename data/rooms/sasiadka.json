@@ -1,26 +1,52 @@
 {
   "id": "sasiadka",
-  "bg": "bg_sasiadka",
-  "name": "Mieszkanie sąsiadki",
+  "name": "Mieszkanie nr 5",
   "width": 960,
   "color": [
     66,
     54,
     50
   ],
+  "ambient": [
+    30,
+    25,
+    30
+  ],
+  "power_ambient": [
+    150,
+    132,
+    110
+  ],
+  "sound": "ambient_clock",
+  "subtitle": "Mieszkanie pani Haliny. Drzwi były uchylone.",
+  "lamps": [
+    {
+      "x": 300,
+      "y": 44,
+      "r": 150
+    },
+    {
+      "x": 700,
+      "y": 44,
+      "r": 150
+    }
+  ],
+  "entity": {
+    "delay": 10
+  },
   "spawns": {
-    "from_klatka": 116,
-    "from_lazienka": 816
+    "from_klatka": 76,
+    "from_lazienka": 876
   },
   "doors": [
     {
-      "x": 100,
+      "x": 60,
       "to": "klatka",
       "spawn": "from_sasiadka",
       "label": "Klatka schodowa"
     },
     {
-      "x": 800,
+      "x": 860,
       "to": "lazienka",
       "spawn": "from_sasiadka",
       "label": "Łazienka"
@@ -30,37 +56,72 @@
     {
       "id": "szafa_sasiadka",
       "type": "container",
-      "x": 250,
-      "label": "Szafa sąsiadki",
-      "item": "key_cellar",
-      "text": "Pachnie naftaliną."
+      "x": 166,
+      "label": "Szafa pani Haliny",
+      "item": "key_7",
+      "text": "Pachnie naftaliną. Na haczyku wisi klucz owinięty różańcem. Metka: «7. NIE OTWIERAĆ. H.»"
     },
     {
       "id": "n04",
       "type": "note",
-      "x": 380,
-      "label": "Zapiski sąsiadki",
+      "x": 292,
+      "y": 184,
+      "label": "Zeszyt na stole",
       "note": "n04"
+    },
+    {
+      "id": "telefon",
+      "type": "examine",
+      "x": 384,
+      "y": 182,
+      "size": [
+        20,
+        14
+      ],
+      "label": "Telefon",
+      "text": "Telefon z tarczą. Linia martwa. Słuchawka jest ciepła, jakby ktoś przed chwilą rozmawiał.",
+      "variants": [
+        {
+          "flag": "unease:telefon",
+          "text": "Słuchawka leży obok widełek. W środku ktoś oddycha. Powoli. Twoim rytmem."
+        }
+      ]
     },
     {
       "id": "n05",
       "type": "note",
-      "x": 500,
+      "x": 412,
+      "y": 182,
       "label": "Kartka przy telefonie",
       "note": "n05"
     },
     {
-      "id": "kalendarz_sasiadka",
+      "id": "kalendarz",
       "type": "examine",
-      "x": 620,
-      "label": "Kalendarz",
+      "x": 512,
+      "y": 150,
       "sprite": "prop_calendar",
       "size": [
         16,
         24
       ],
-      "y": 140,
-      "text": "Kalendarz na kwiecień. Czerwonym kółkiem zaznaczono 17."
+      "label": "Kalendarz",
+      "text": "Kalendarz na kwiecień. Ktoś obrysował czerwonym długopisem 17 i dopisał: «przegląd piwnicy, nowy kod»."
+    },
+    {
+      "id": "okno_sasiadka",
+      "type": "window",
+      "x": 600,
+      "y": 158,
+      "label": "Okno",
+      "text": "W oknie bloku naprzeciwko pali się świeca. Gaśnie dokładnie wtedy, kiedy na nią patrzysz."
+    },
+    {
+      "id": "zaslona_sasiadka",
+      "type": "hide",
+      "x": 730,
+      "label": "Za ciężką zasłoną",
+      "sprite": "prop_curtain"
     }
   ]
 }

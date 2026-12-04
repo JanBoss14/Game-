@@ -12,7 +12,45 @@ python3.12 -m venv .venv
 ```
 W PyCharmie: Settings → Project → Python Interpreter → wskaż `.venv/bin/python`.
 
-Sterowanie: A/D lub strzałki, E interakcja (drzwi), F5 odśwież grafiki, Esc wyjście.
+## Sterowanie
+| Klawisz | Akcja |
+|---|---|
+| A / D, strzałki | ruch |
+| Shift | bieg (głośniej) |
+| F | latarka |
+| R | wymiana baterii |
+| E | interakcja (drzwi, przedmioty, notatki) |
+| Q | ukryj się / wyjdź z kryjówki |
+| Tab / N | notatnik (notatki i kieszenie) |
+| cyfry, Enter | zamek szyfrowy i skrzynka bezpieczników |
+| F11 | pełny ekran |
+| F5 | odśwież grafiki |
+| Esc | pauza |
+
+## O grze
+Zima, trzeci dzień blackoutu w bloku numer 12. Radio twierdzi, że wszystkich ewakuowano. Twoja siostra Kasia
+wyszła w nocy sprawdzić, kto chodzi po klatce, i nie wróciła. W ciemności coś chodzi za tobą. Widać to tylko przy zgaszonej latarce, a światło je rozwiewa i zjada baterię. Siedem pomieszczeń,
+dziesięć notatek, rosyjskie napisy na ścianach (tłumaczenie po obejrzeniu), zamek szyfrowy, skrzynka
+bezpieczników i dwa zakończenia: dobre od sześciu zebranych notatek, złe poniżej. Gra zapisuje punkt kontrolny
+przy wejściu do pokoju i przy każdym znalezisku. Po złapaniu wracasz do ostatniego punktu.
+
+## Assety
+Grafiki i dźwięki w repozytorium są wygenerowane proceduralnie przez skrypty z `tools/`:
+```
+python tools/gen_assets.py          # tła, sprite'y, UI (assets/images, sprites, ui)
+python tools/gen_assets.py --keep   # bez nadpisywania istniejących plików
+python tools/gen_audio.py           # efekty i pętle .ogg (wymaga numpy i ffmpeg)
+```
+Font: Pixelify Sans (licencja OFL, `assets/fonts/OFL.txt`) z dorysowanymi glifami (szczegóły w `assets/fonts/README.md`).
+
+## Testy
+```
+pip install pytest fonttools
+python -m pytest tests -q
+python tests/bot.py      # bot przechodzi grę obiema ścieżkami i wypisuje statystyki
+```
+Testy sprawdzają spójność danych JSON, glify fontu, obecność assetów oraz pełne przejście do obu zakończeń,
+złapanie i powrót do punktu kontrolnego, ukrywanie się, rozwiewanie Widma światłem i grę bez żadnych assetów.
 
 ## Grafiki
 Wrzuć plik PNG do `assets/images/` (tła `bg_<pokój>.png`) lub `assets/sprites/`, `assets/ui/` o nazwie z `ASSETS.md`. Gra podmienia prostokąty sama (F5 w grze odświeża bez restartu). Obraz o innym rozmiarze jest przeskalowany do właściwego.

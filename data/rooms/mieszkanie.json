@@ -1,20 +1,49 @@
 {
   "id": "mieszkanie",
-  "bg": "bg_mieszkanie",
-  "name": "Mieszkanie",
+  "name": "Mieszkanie nr 4",
   "width": 960,
   "color": [
     58,
-    56,
-    62
+    52,
+    48
   ],
+  "ambient": [
+    30,
+    31,
+    44
+  ],
+  "power_ambient": [
+    150,
+    138,
+    112
+  ],
+  "sound": "ambient_flat",
+  "subtitle": "Mieszkanie nr 4. Trzeci dzień bez prądu.",
+  "lamps": [
+    {
+      "x": 300,
+      "y": 44,
+      "r": 150
+    },
+    {
+      "x": 700,
+      "y": 44,
+      "r": 150
+    }
+  ],
+  "entity": {
+    "delay": 12,
+    "requires": [
+      "visited:klatka"
+    ]
+  },
   "spawns": {
-    "start": 100,
-    "from_klatka": 856
+    "start": 110,
+    "from_klatka": 916
   },
   "doors": [
     {
-      "x": 840,
+      "x": 900,
       "to": "klatka",
       "spawn": "from_mieszkanie",
       "label": "Klatka schodowa"
@@ -22,28 +51,93 @@
   ],
   "objects": [
     {
-      "id": "radio_mieszkanie",
-      "type": "radio",
-      "x": 180,
-      "label": "Radio",
-      "lines": [
-        "…do wszystkich mieszkańców: budynek został w pełni ewakuowany. Nikogo już tam nie ma.",
-        "…powtarzam: nikogo tam nie ma. Pod żadnym pozorem nie otwieraj drzwi numer siedem.",
-        "(szum)  …nie otwieraj drzwi numer siedem…"
-      ]
+      "id": "zdjecie",
+      "type": "examine",
+      "x": 150,
+      "y": 128,
+      "size": [
+        22,
+        18
+      ],
+      "label": "Zdjęcie na ścianie",
+      "text": "Ty i Kasia na sankach, zima '89. Za wami, między drzewami, stoi ktoś trzeci. Nigdy wcześniej go nie zauważyłeś."
     },
     {
       "id": "n01",
       "type": "note",
-      "x": 300,
+      "x": 216,
+      "y": 186,
       "label": "Kartka na stole",
       "note": "n01"
     },
     {
+      "id": "kubek",
+      "type": "examine",
+      "x": 252,
+      "y": 186,
+      "size": [
+        8,
+        8
+      ],
+      "label": "Kubek",
+      "layer": 1,
+      "text": "Kubek Kasi. Herbata zamarzła w lodowy krążek.",
+      "variants": [
+        {
+          "flag": "unease:kubek",
+          "x": 872,
+          "y": 220,
+          "text": "Kubek Kasi. Stoi na podłodze, przy samych drzwiach. Był na stole. Na pewno był na stole."
+        }
+      ]
+    },
+    {
+      "id": "radio",
+      "type": "radio",
+      "x": 336,
+      "y": 180,
+      "label": "Radio „Ełektronika”",
+      "lines": [
+        "«...komunikat sztabu kryzysowego. Ewakuacja bloku numer dwanaście zakończona. W budynku nie pozostał nikt.»",
+        "«...powtarzam: nie pozostał nikt. Jeśli to słyszysz, jesteś sam. Nie otwieraj drzwi numer siedem.»",
+        "«...(szum)... zasilanie zostanie przywrócone... (szum)... nie gaś... nie gaś światła...»"
+      ],
+      "stages": [
+        {
+          "requires": [
+            "taken:fuse_a"
+          ],
+          "lines": [
+            "«...jesteś sam. Słyszysz? Sam. Te kroki to twoje kroki.»",
+            "«...nie schodź do piwnicy. Nie otwieraj drzwi numer siedem. Tam nikogo nie ma.»"
+          ]
+        },
+        {
+          "requires": [
+            "opened:szafa_sasiadka"
+          ],
+          "lines": [
+            "«...klucz. Masz klucz. Odłóż go tam, skąd go wziąłeś.»",
+            "«...w budynku nie ma nikogo. Nikt nie stoi za tobą. Nie odwracaj się.»"
+          ]
+        },
+        {
+          "requires": [
+            "door7_released"
+          ],
+          "lines": [
+            "«...elektrozamek zwolniony. Nie otwieraj. Nie otwieraj. Nie otwie—»",
+            "«...ona nie jest twoją siostrą. Jesteś sam. Zawsze byłeś tu sam.»"
+          ]
+        }
+      ]
+    },
+    {
       "id": "n02",
       "type": "note",
-      "x": 420,
-      "label": "Lista zakupów",
+      "x": 446,
+      "y": 156,
+      "label": "Kartka na lodówce",
       "note": "n02"
     },
     {
@@ -52,20 +146,41 @@
       "x": 520,
       "label": "Szafa",
       "item": "battery",
-      "text": "Skrzypiące drzwi szafy ustępują z trudem."
+      "text": "Skrzypiące drzwi szafy ustępują z trudem. Płaszcz Kasi wisi na swoim miejscu. Nie wyszła w nim."
+    },
+    {
+      "id": "komoda",
+      "type": "container",
+      "x": 596,
+      "size": [
+        44,
+        34
+      ],
+      "sprite": "prop_dresser",
+      "label": "Komoda",
+      "item": "fuse_c",
+      "text": "W szufladzie, owinięty w wełnianą skarpetę: bezpiecznik. Kasia go tu schowała? Przed kim?"
     },
     {
       "id": "okno_mieszkanie",
-      "type": "examine",
-      "x": 700,
+      "type": "window",
+      "x": 684,
+      "y": 160,
       "label": "Okno",
-      "sprite": "obj_okno",
-      "size": [
-        32,
-        48
-      ],
-      "y": 150,
-      "text": "Szron na szybie. Na dworze wszystko jest białe. Żadnych śladów na śniegu."
+      "text": "Szron na szybie. Na podwórku wszystko białe. Żadnych śladów na śniegu.",
+      "variants": [
+        {
+          "flag": "unease:okno_slady",
+          "text": "Na śniegu są teraz ślady. Prowadzą do naszej klatki. Żadne nie wychodzą."
+        }
+      ]
+    },
+    {
+      "id": "szafa_przedpokoj",
+      "type": "hide",
+      "x": 790,
+      "label": "Szafa w przedpokoju",
+      "sprite": "prop_closet"
     }
   ]
 }

@@ -1,7 +1,7 @@
 class Scene:
-    """Bazowa scena. `app` daje dostęp do app.state, app.bus, app.input."""
+    """Bazowa scena. `app` daje dostęp do app.state, app.bus, app.input; app.switch(Klasa) zmienia scenę."""
 
-    def __init__(self, app):
+    def __init__(self, app, **kwargs):
         self.app = app
 
     def update(self, dt: float) -> None:

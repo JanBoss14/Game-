@@ -1,0 +1,30 @@
+{
+  "step": {
+    "name": "step",
+    "volume": 0.28
+  },
+  "step_run": {
+    "name": "step",
+    "volume": 0.45
+  },
+  "pickup": {
+    "name": "pickup",
+    "volume": 0.7
+  },
+  "paper": {
+    "name": "paper",
+    "volume": 0.7
+  },
+  "drawer": {
+    "name": "drawer",
+    "volume": 0.7
+  },
+  "radio_voice": {
+    "name": "radio_voice",
+    "volume": 0.8
+  },
+  "door_locked": {
+    "name": "door_locked",
+    "volume": 0.8
+  }
+}

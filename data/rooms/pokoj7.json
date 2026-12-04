@@ -1,6 +1,5 @@
 {
   "id": "pokoj7",
-  "bg": "bg_pokoj7",
   "name": "Pokój nr 7",
   "width": 480,
   "color": [
@@ -8,36 +7,55 @@
     26,
     30
   ],
+  "ambient": [
+    20,
+    16,
+    24
+  ],
+  "power_ambient": [
+    20,
+    16,
+    24
+  ],
+  "sound": "ambient_room7",
+  "subtitle": "Pokój nr 7.",
   "spawns": {
-    "from_piwnica": 76
+    "from_piwnica": 56
   },
   "doors": [
     {
-      "x": 60,
+      "x": 40,
       "to": "piwnica",
       "spawn": "from_pokoj7",
-      "label": "Piwnica"
+      "label": "Piwnica",
+      "sprite": "prop_door7"
     }
   ],
   "objects": [
     {
-      "id": "lozko_pokoj7",
+      "id": "rysunki",
       "type": "examine",
-      "x": 160,
-      "label": "Łóżko",
-      "sprite": "obj_lozko",
+      "x": 120,
+      "y": 150,
       "size": [
-        60,
+        44,
         30
       ],
-      "text": "Posłane. Poduszka jest wciąż wgnieciona."
+      "label": "Rysunki na ścianie",
+      "text": "Rysunki kredkami. Dwie postacie trzymają się za ręce. Za nimi trzecia, zamalowana na czarno tak mocno, że papier się przetarł."
     },
     {
       "id": "n10",
       "type": "note",
-      "x": 300,
+      "x": 228,
       "label": "Kartka na podłodze",
       "note": "n10"
+    },
+    {
+      "id": "kasia",
+      "type": "ending",
+      "x": 320,
+      "label": "Łóżko"
     }
   ]
 }

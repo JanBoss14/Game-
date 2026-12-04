@@ -18,3 +18,4 @@ assets/_raw/
 *.log
 
 .venv*/
+.pytest_cache/

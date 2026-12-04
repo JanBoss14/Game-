@@ -1,26 +1,27 @@
 {
   "battery": {
     "name": "Bateria",
-    "desc": "Zużyta, ale jeszcze trzyma napięcie."
-  },
-  "key_cellar": {
-    "name": "Klucz do piwnicy",
-    "desc": "Zardzewiały klucz z numerkiem."
+    "desc": "Płaska bateria 4,5 V. Wystarczy na kilka minut światła.",
+    "icon": "item_battery"
   },
   "key_7": {
     "name": "Klucz nr 7",
-    "desc": "Mosiężny klucz. Ciepły w dotyku, mimo zimna."
+    "desc": "Mosiężny klucz owinięty różańcem. Ciepły w dotyku, mimo mrozu.",
+    "icon": "item_key_7"
   },
   "fuse_a": {
     "name": "Bezpiecznik (czerwony)",
-    "desc": "Ceramiczny bezpiecznik."
+    "desc": "Ceramiczny, czerwony pasek.",
+    "icon": "item_fuse_a"
   },
   "fuse_b": {
     "name": "Bezpiecznik (niebieski)",
-    "desc": "Ceramiczny bezpiecznik."
+    "desc": "Ceramiczny, niebieski pasek.",
+    "icon": "item_fuse_b"
   },
   "fuse_c": {
     "name": "Bezpiecznik (żółty)",
-    "desc": "Ceramiczny bezpiecznik."
+    "desc": "Ceramiczny, żółty pasek.",
+    "icon": "item_fuse_c"
   }
 }

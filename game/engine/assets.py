@@ -9,8 +9,10 @@ import pygame
 from .config import ASSETS_DIR
 
 SEARCH_DIRS = ("images", "sprites", "ui")
+AUDIO_EXTS = (".ogg", ".wav")
 _cache: dict = {}
 _fonts: dict = {}
+_sounds: dict = {}
 
 
 def find(name: str):
@@ -28,6 +30,23 @@ def exists(name: str) -> bool:
 def reload() -> None:
     _cache.clear()
     _fonts.clear()
+    _sounds.clear()
+
+
+def sound(name: str):
+    """Dźwięk z assets/audio/<name>.ogg|.wav; brak pliku albo brak miksera = None (cisza)."""
+    if name not in _sounds:
+        _sounds[name] = None
+        if pygame.mixer.get_init():
+            for ext in AUDIO_EXTS:
+                path = ASSETS_DIR / "audio" / f"{name}{ext}"
+                if path.exists():
+                    try:
+                        _sounds[name] = pygame.mixer.Sound(str(path))
+                    except pygame.error:
+                        pass
+                    break
+    return _sounds[name]
 
 
 def _font_path():
@@ -58,6 +77,8 @@ def text(string: str, color=(230, 230, 230), size: int = 10, outline=(0, 0, 0)) 
             surf.blit(base, (1, 1))
             base = surf
         _cache[key] = base
+        if len(_cache) > 4000:  # teksty z licznikami potrafią się mnożyć
+            _cache.clear()
     return _cache[key]
 
 

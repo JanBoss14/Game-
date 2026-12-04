@@ -71,7 +71,9 @@ Przesuwany przedmiot (zdarzenie niepokoju) używa tego samego sprite'a co orygin
 Maska światła latarki (stożek, vignette) jest generowana w kodzie i nie wymaga pliku.
 
 ## Audio (`assets/audio/`, .ogg)
-`step.ogg`, `door_open.ogg`, `door_locked.ogg`, `flashlight_click.ogg`, `radio_static.ogg`, `radio_voice.ogg`, `ambient_flat.ogg` (pętla), `ambient_cellar.ogg` (pętla), `heartbeat.ogg` (pętla), `steps_behind.ogg`, `mirror_hum.ogg`
+Lista wszystkich dźwięków i pętli wraz z głośnością: `data/sounds.json` (generator: `tools/gen_audio.py`).
+Pętle: `ambient_flat`, `ambient_stairs`, `ambient_clock`, `ambient_drip`, `ambient_cellar`, `ambient_room7`,
+`ambient_title`, `ambient_wind`, `heartbeat`, `entity_breath`, `radio_static`. Brak pliku = cisza.
 
 ## Fonty (`assets/fonts/`)
 Jeden pikselowy font z polskimi znakami i cyrylicą, licencja OFL (np. Pixelify Sans albo Press Start 2P). Plik: `main.ttf`. Wszystkie napisy, także rosyjskie, renderujemy tym fontem.
