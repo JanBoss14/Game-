@@ -1,0 +1,148 @@
+{
+  "comment": "Prolog filmowy przed wstępem. Czasy w sekundach od początku ujęcia. subs: [od, do, tekst] albo [od, do, tekst, napis_po_rosyjsku]. sounds: [czas, nazwa, głośność] albo [czas, nazwa, głośność, \"loop\", czas_wyciszania]. Obrazy: assets/images/<image>.png; ghost/bulb/lamp w ułamkach szerokości i wysokości obrazu.",
+  "fade": 0.9,
+  "hint": "E dalej   Esc pomiń",
+  "shots": [
+    {
+      "id": "miasto",
+      "kind": "city",
+      "dur": 21.0,
+      "blackout": 14.5,
+      "subs": [
+        [1.2, 6.8, "Zima. Miasto przy elektrociepłowni, na samym końcu linii kolejowej."],
+        [7.4, 13.0, "Czterdzieści tysięcy ludzi. Wszyscy grzali się od jednego komina."],
+        [15.2, 20.4, "Pierwszej nocy zgasło całe miasto. Naraz."]
+      ],
+      "sounds": [
+        [0.0, "ambient_wind", 0.55, "loop", 3.0],
+        [0.0, "ambient_title", 0.5, "loop", 4.0],
+        [13.6, "power_flicker", 0.7],
+        [14.5, "power_down", 0.9],
+        [14.6, "ambient_title", 0.0, "loop", 2.5]
+      ]
+    },
+    {
+      "id": "bloki",
+      "kind": "blocks",
+      "dur": 21.0,
+      "subs": [
+        [1.0, 6.2, "Ludzie zapalali świece i rozmawiali szeptem."],
+        [6.8, 12.4, "Mówili, że w ciemności ktoś stoi im za plecami."],
+        [13.2, 20.2, "Kto zgasił świecę, już jej nie zapalał."]
+      ],
+      "candles_out": [6.5, 18.5],
+      "sounds": [
+        [0.0, "ambient_wind", 0.7, "loop", 2.0],
+        [7.6, "entity_presence", 0.35],
+        [13.0, "entity_breath", 0.18, "loop", 4.0]
+      ]
+    },
+    {
+      "id": "autobus",
+      "kind": "bus",
+      "dur": 15.0,
+      "subs": [
+        [1.0, 7.0, "Radio ogłosiło ewakuację. Ostatni autobus odjechał pełny."],
+        [9.6, 14.4, "Nigdy nie dojechał."]
+      ],
+      "sounds": [
+        [0.0, "entity_breath", 0.0, "loop", 1.5],
+        [0.3, "radio_static_burst", 0.55],
+        [0.8, "radio_voice", 0.45],
+        [6.4, "power_flicker", 0.45],
+        [8.6, "flashlight_die", 0.5]
+      ]
+    },
+    {
+      "id": "korytarz14",
+      "kind": "image",
+      "image": "prolog_korytarz14",
+      "dur": 10.0,
+      "zoom": [1.04, 1.16],
+      "focus": [[0.42, 0.5], [0.62, 0.52]],
+      "bulb": [0.542, 0.242],
+      "dark": [[4.6, 4.75], [5.0, 6.9], [7.05, 7.2]],
+      "ghost": {"pos": [0.865, 0.79], "h": 0.38, "when": [5.25, 6.9]},
+      "subs": [
+        [0.8, 4.4, "Chodziła od drzwi do drzwi."],
+        [5.2, 9.4, "Zawsze tam, gdzie akurat było ciemno."]
+      ],
+      "sounds": [
+        [0.0, "ambient_wind", 0.25, "loop", 2.0],
+        [0.0, "ambient_stairs", 0.6, "loop", 1.5],
+        [4.55, "power_flicker", 0.55],
+        [5.3, "entity_presence", 0.3],
+        [6.95, "power_flicker", 0.4]
+      ]
+    },
+    {
+      "id": "korytarz15",
+      "kind": "image",
+      "image": "prolog_korytarz15",
+      "dur": 10.0,
+      "zoom": [1.14, 1.03],
+      "focus": [[0.36, 0.48], [0.5, 0.5]],
+      "bulb": [0.578, 0.238],
+      "dark": [[7.6, 7.7], [7.9, 8.0]],
+      "subs": [
+        [0.8, 4.8, "W bloku numer 12 zostały tylko napisy na ścianach."],
+        [5.4, 9.4, "Najpierw dzień, potem miesiąc.", "СНАЧАЛА ДЕНЬ, ПОТОМ МЕСЯЦ"]
+      ],
+      "sounds": [
+        [3.0, "knock", 0.35],
+        [7.55, "power_flicker", 0.4]
+      ]
+    },
+    {
+      "id": "pokoj_okno",
+      "kind": "image",
+      "image": "prolog_pokoj_okno",
+      "dur": 10.0,
+      "zoom": [1.0, 1.12],
+      "focus": [[0.5, 0.5], [0.3, 0.52]],
+      "bulb": [0.492, 0.241],
+      "subs": [
+        [0.6, 3.4, "Nikogo tu nie ma.", "ТУТ НИКОГО НЕ МА"],
+        [3.8, 6.0, "Uważaj.", "УВАЖАЙ."],
+        [6.4, 9.6, "Zabrała wszystkich. Sąsiadów, znajomych, obcych."]
+      ],
+      "sounds": [
+        [0.0, "ambient_stairs", 0.0, "loop", 1.5],
+        [0.0, "ambient_wind", 0.4, "loop", 1.5],
+        [0.0, "ambient_clock", 0.45, "loop", 2.0]
+      ]
+    },
+    {
+      "id": "pokoj_szafa",
+      "kind": "image",
+      "image": "prolog_pokoj_szafa",
+      "dur": 14.0,
+      "zoom": [1.06, 1.2],
+      "focus": [[0.62, 0.55], [0.56, 0.56]],
+      "lamp": [0.962, 0.6],
+      "lamp_off": 9.0,
+      "ghost": {"pos": [0.535, 0.772], "h": 0.35, "when": [9.9, 12.2]},
+      "subs": [
+        [0.8, 3.8, "Oprócz jednej osoby."],
+        [4.4, 8.4, "Ciebie."],
+        [10.2, 13.4, "Przynajmniej tak ci się wydaje."]
+      ],
+      "sounds": [
+        [8.95, "flashlight_die", 0.6],
+        [9.0, "ambient_clock", 0.0, "loop", 0.4],
+        [9.6, "entity_breath", 0.3, "loop", 1.5],
+        [12.4, "entity_breath", 0.0, "loop", 1.5]
+      ]
+    },
+    {
+      "id": "tytul",
+      "kind": "title",
+      "dur": 6.5,
+      "title": ["CZY NA PEWNO", "JESTEM TU SAM?"],
+      "sounds": [
+        [0.3, "ending_sting", 0.45],
+        [3.5, "ambient_wind", 0.0, "loop", 3.0]
+      ]
+    }
+  ]
+}

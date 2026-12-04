@@ -25,6 +25,11 @@ Szerokość = 480 × liczba ekranów, wysokość 270. Podłoga na wysokości y=2
 | `bg_piwnica.png` | 960x270 | 2 |
 | `bg_pokoj7.png` | 480x270 | 1 |
 
+## Prolog (`assets/images/`)
+Ilustracje do prologu filmowego (`data/prologue.json`), dowolny rozmiar 16:9 (gra skaluje do 960x540 i robi najazd kamery):
+`prolog_korytarz14.png`, `prolog_korytarz15.png`, `prolog_pokoj_okno.png`, `prolog_pokoj_szafa.png`.
+Panorama miasta, bloki i autobus są rysowane w kodzie.
+
 ## Sprite'y postaci (`assets/sprites/`)
 | Plik | Komórka | Klatki (w jednym wierszu) | Razem |
 |---|---|---|---|

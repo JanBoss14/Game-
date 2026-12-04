@@ -42,10 +42,10 @@ class TitleScene(Scene):
         if self.leaving is not None:
             self.leaving += dt
             if self.leaving > 1.6:
-                from .intro_scene import IntroScene
+                from .prologue_scene import PrologueScene
                 audio.loop("ambient_title", 0.0, 1.0)
                 self.app.new_game()
-                self.app.switch(IntroScene)
+                self.app.switch(PrologueScene)
             return
         inp = self.app.input
         if self.controls:

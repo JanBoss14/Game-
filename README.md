@@ -27,6 +27,16 @@ W PyCharmie: Settings → Project → Python Interpreter → wskaż `.venv/bin/p
 | F5 | odśwież grafiki |
 | Esc | pauza |
 
+## Prolog filmowy (wersja 2D)
+Po wybraniu „Nowa gra” leci około 1,5-minutowy prolog: zimowe miasto przy elektrociepłowni gaśnie w jednej chwili, w dwóch
+blokach gasną świece, ostatni autobus ewakuacyjny staje w ciemności, a w korytarzach bloku 12 zostajesz tylko ty.
+E przewija do następnego ujęcia, Esc pomija. Ujęcia, napisy i dźwięki są w `data/prologue.json`, kod w
+`game/prologue_scene.py`, obrazy korytarzy i mieszkań w `assets/images/prolog_*.png`. Ten sam film jako plik MP4:
+```
+python tools/render_prologue.py prolog.mp4             # 1920x1080 (wymaga ffmpeg)
+python tools/render_prologue.py prolog.mp4 --scale 2   # 960x540, mniejszy plik
+```
+
 ## Wersja 3D (eksperymentalna)
 Ta sama historia w pierwszej osobie, w stylu low-poly PS1 (Ursina/Panda3D). Pakiet `game3d/`, dane `data/rooms3d/`
 i `data/unease3d.json`; teksty, notatki, zagadki, dźwięki i font są wspólne z wersją 2D, która zostaje bez zmian.
