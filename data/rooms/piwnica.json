@@ -1,0 +1,67 @@
+{
+  "id": "piwnica",
+  "bg": "bg_piwnica",
+  "name": "Piwnica",
+  "width": 960,
+  "color": [
+    36,
+    40,
+    46
+  ],
+  "spawns": {
+    "from_pralnia": 116,
+    "from_pokoj7": 836
+  },
+  "doors": [
+    {
+      "x": 100,
+      "to": "pralnia",
+      "spawn": "from_piwnica",
+      "label": "Pralnia"
+    },
+    {
+      "x": 820,
+      "to": "pokoj7",
+      "spawn": "from_piwnica",
+      "label": "Drzwi nr 7",
+      "requires": "key_7",
+      "locked_text": "Drzwi nr 7. Zamknięte. Radio miało rację, żeby ich nie otwierać."
+    }
+  ],
+  "objects": [
+    {
+      "id": "fuse_c",
+      "type": "pickup",
+      "x": 220,
+      "label": "Bezpiecznik",
+      "item": "fuse_c"
+    },
+    {
+      "id": "n09",
+      "type": "note",
+      "x": 320,
+      "label": "Nacięcia na ścianie",
+      "note": "n09"
+    },
+    {
+      "id": "skrzynka_piwnica",
+      "type": "examine",
+      "x": 440,
+      "label": "Skrzynka bezpieczników",
+      "sprite": "prop_fusebox",
+      "size": [
+        32,
+        40
+      ],
+      "text": "Skrzynka bezpieczników. Brakuje trzech."
+    },
+    {
+      "id": "skrzynia_piwnica",
+      "type": "container",
+      "x": 600,
+      "label": "Skrzynia",
+      "item": "key_7",
+      "text": "Ciężka pokrywa."
+    }
+  ]
+}

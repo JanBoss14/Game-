@@ -1,0 +1,26 @@
+{
+  "battery": {
+    "name": "Bateria",
+    "desc": "Zużyta, ale jeszcze trzyma napięcie."
+  },
+  "key_cellar": {
+    "name": "Klucz do piwnicy",
+    "desc": "Zardzewiały klucz z numerkiem."
+  },
+  "key_7": {
+    "name": "Klucz nr 7",
+    "desc": "Mosiężny klucz. Ciepły w dotyku, mimo zimna."
+  },
+  "fuse_a": {
+    "name": "Bezpiecznik (czerwony)",
+    "desc": "Ceramiczny bezpiecznik."
+  },
+  "fuse_b": {
+    "name": "Bezpiecznik (niebieski)",
+    "desc": "Ceramiczny bezpiecznik."
+  },
+  "fuse_c": {
+    "name": "Bezpiecznik (żółty)",
+    "desc": "Ceramiczny bezpiecznik."
+  }
+}

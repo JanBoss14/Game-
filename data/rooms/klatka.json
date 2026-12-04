@@ -1,0 +1,64 @@
+{
+  "id": "klatka",
+  "bg": "bg_klatka",
+  "name": "Klatka schodowa",
+  "width": 960,
+  "color": [
+    48,
+    60,
+    58
+  ],
+  "spawns": {
+    "from_mieszkanie": 116,
+    "from_sasiadka": 456,
+    "from_pralnia": 836
+  },
+  "doors": [
+    {
+      "x": 100,
+      "to": "mieszkanie",
+      "spawn": "from_klatka",
+      "label": "Twoje mieszkanie"
+    },
+    {
+      "x": 440,
+      "to": "sasiadka",
+      "spawn": "from_klatka",
+      "label": "Mieszkanie sąsiadki"
+    },
+    {
+      "x": 820,
+      "to": "pralnia",
+      "spawn": "from_klatka",
+      "label": "Pralnia (na dół)"
+    }
+  ],
+  "objects": [
+    {
+      "id": "n03",
+      "type": "note",
+      "x": 260,
+      "label": "Ogłoszenie",
+      "note": "n03"
+    },
+    {
+      "id": "wneka_klatka",
+      "type": "hide",
+      "x": 600,
+      "label": "Wnęka za skrzynkami"
+    },
+    {
+      "id": "napis_klatka",
+      "type": "examine",
+      "x": 700,
+      "label": "Napis na ścianie",
+      "sprite": "prop_wall",
+      "size": [
+        64,
+        32
+      ],
+      "y": 130,
+      "text": "СНАЧАЛА ДЕНЬ, ПОТОМ МЕСЯЦ.\nNajpierw dzień, potem miesiąc."
+    }
+  ]
+}

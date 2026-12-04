@@ -1,0 +1,71 @@
+{
+  "id": "mieszkanie",
+  "bg": "bg_mieszkanie",
+  "name": "Mieszkanie",
+  "width": 960,
+  "color": [
+    58,
+    56,
+    62
+  ],
+  "spawns": {
+    "start": 100,
+    "from_klatka": 856
+  },
+  "doors": [
+    {
+      "x": 840,
+      "to": "klatka",
+      "spawn": "from_mieszkanie",
+      "label": "Klatka schodowa"
+    }
+  ],
+  "objects": [
+    {
+      "id": "radio_mieszkanie",
+      "type": "radio",
+      "x": 180,
+      "label": "Radio",
+      "lines": [
+        "…do wszystkich mieszkańców: budynek został w pełni ewakuowany. Nikogo już tam nie ma.",
+        "…powtarzam: nikogo tam nie ma. Pod żadnym pozorem nie otwieraj drzwi numer siedem.",
+        "(szum)  …nie otwieraj drzwi numer siedem…"
+      ]
+    },
+    {
+      "id": "n01",
+      "type": "note",
+      "x": 300,
+      "label": "Kartka na stole",
+      "note": "n01"
+    },
+    {
+      "id": "n02",
+      "type": "note",
+      "x": 420,
+      "label": "Lista zakupów",
+      "note": "n02"
+    },
+    {
+      "id": "szafa_mieszkanie",
+      "type": "container",
+      "x": 520,
+      "label": "Szafa",
+      "item": "battery",
+      "text": "Skrzypiące drzwi szafy ustępują z trudem."
+    },
+    {
+      "id": "okno_mieszkanie",
+      "type": "examine",
+      "x": 700,
+      "label": "Okno",
+      "sprite": "obj_okno",
+      "size": [
+        32,
+        48
+      ],
+      "y": 150,
+      "text": "Szron na szybie. Na dworze wszystko jest białe. Żadnych śladów na śniegu."
+    }
+  ]
+}

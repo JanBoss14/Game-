@@ -1,0 +1,66 @@
+{
+  "id": "sasiadka",
+  "bg": "bg_sasiadka",
+  "name": "Mieszkanie sąsiadki",
+  "width": 960,
+  "color": [
+    66,
+    54,
+    50
+  ],
+  "spawns": {
+    "from_klatka": 116,
+    "from_lazienka": 816
+  },
+  "doors": [
+    {
+      "x": 100,
+      "to": "klatka",
+      "spawn": "from_sasiadka",
+      "label": "Klatka schodowa"
+    },
+    {
+      "x": 800,
+      "to": "lazienka",
+      "spawn": "from_sasiadka",
+      "label": "Łazienka"
+    }
+  ],
+  "objects": [
+    {
+      "id": "szafa_sasiadka",
+      "type": "container",
+      "x": 250,
+      "label": "Szafa sąsiadki",
+      "item": "key_cellar",
+      "text": "Pachnie naftaliną."
+    },
+    {
+      "id": "n04",
+      "type": "note",
+      "x": 380,
+      "label": "Zapiski sąsiadki",
+      "note": "n04"
+    },
+    {
+      "id": "n05",
+      "type": "note",
+      "x": 500,
+      "label": "Kartka przy telefonie",
+      "note": "n05"
+    },
+    {
+      "id": "kalendarz_sasiadka",
+      "type": "examine",
+      "x": 620,
+      "label": "Kalendarz",
+      "sprite": "prop_calendar",
+      "size": [
+        16,
+        24
+      ],
+      "y": 140,
+      "text": "Kalendarz na kwiecień. Czerwonym kółkiem zaznaczono 17."
+    }
+  ]
+}

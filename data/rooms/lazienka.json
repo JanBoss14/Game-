@@ -1,0 +1,51 @@
+{
+  "id": "lazienka",
+  "bg": "bg_lazienka",
+  "name": "Łazienka",
+  "width": 480,
+  "color": [
+    52,
+    64,
+    68
+  ],
+  "spawns": {
+    "from_sasiadka": 76
+  },
+  "doors": [
+    {
+      "x": 60,
+      "to": "sasiadka",
+      "spawn": "from_lazienka",
+      "label": "Mieszkanie sąsiadki"
+    }
+  ],
+  "objects": [
+    {
+      "id": "n06",
+      "type": "note",
+      "x": 160,
+      "label": "Kartka na lusterku",
+      "note": "n06"
+    },
+    {
+      "id": "lustro_lazienka",
+      "type": "examine",
+      "x": 280,
+      "label": "Lustro",
+      "sprite": "prop_mirror",
+      "size": [
+        32,
+        48
+      ],
+      "y": 190,
+      "text": "W lustrze widzisz siebie. Chyba."
+    },
+    {
+      "id": "fuse_a",
+      "type": "pickup",
+      "x": 400,
+      "label": "Bezpiecznik",
+      "item": "fuse_a"
+    }
+  ]
+}
