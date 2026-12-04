@@ -42,6 +42,7 @@ Trzy „zasłużone” momenty, w 2D i 3D, zawsze po działaniu gracza i w ciemn
 na ekran przed planszą złapania), spojrzenie w lustro przy zgaszonej latarce (raz na grę) i przepięcie przy złej
 kolejności bezpieczników (raz na grę). Ustawienia w `data/jumpscares.json`, twarz w `assets/images/jumpscare_face.png`,
 krzyk w `assets/audio/jumpscare.ogg`.
+Wszystkie trzy nagrane z gry do jednego pliku wideo: `python tools/render_jumpscares.py jumpscare.mp4` (wymaga ffmpeg).
 
 ## Wersja 3D (eksperymentalna)
 Ta sama historia w pierwszej osobie, w stylu low-poly PS1 (Ursina/Panda3D). Pakiet `game3d/`, dane `data/rooms3d/`
