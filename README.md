@@ -30,6 +30,9 @@ W PyCharmie: Settings → Project → Python Interpreter → wskaż `.venv/bin/p
 ## Wersja 3D (eksperymentalna)
 Ta sama historia w pierwszej osobie, w stylu low-poly PS1 (Ursina/Panda3D). Pakiet `game3d/`, dane `data/rooms3d/`
 i `data/unease3d.json`; teksty, notatki, zagadki, dźwięki i font są wspólne z wersją 2D, która zostaje bez zmian.
+Najprościej: dwuklik w `Graj3D-Windows.bat` (Windows) albo `Graj3D-macOS.command` (macOS, za pierwszym razem
+prawy przycisk → Otwórz). Skrypt sam instaluje Pythona 3.12 (jeśli go brakuje) i biblioteki, a potem włącza grę.
+Ręcznie:
 ```
 .venv/bin/pip install -r requirements3d.txt
 .venv/bin/python main3d.py          # ekran tytułowy
