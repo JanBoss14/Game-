@@ -1,0 +1,9 @@
+{
+  "radio_samo": {"at": "radio"},
+  "telefon": {"at": "telefon"},
+  "pralka": {"at": "frania"},
+  "pukanie": {"at": "door:pokoj7"},
+  "drzwi_mieszkanie": {"at": "door:mieszkanie"},
+  "klatka_glimpse": {"distance": 9.0},
+  "peek": {"distance": 5.0}
+}

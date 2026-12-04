@@ -1,0 +1,43 @@
+{
+  "id": "pralnia",
+  "map": [
+    "############",
+    "#SSS.......#",
+    "#..........#",
+    "#..........#",
+    "#..........#",
+    "############"
+  ],
+  "height": 2.6,
+  "mat": {"wall": "wall_laundry", "floor": "floor_concrete", "ceil": "ceil_concrete"},
+  "stairs": {"dir": "up", "toward": "W"},
+  "lamps": [[3.0, 3.0], [6.5, 2.5], [9.5, 3.0]],
+  "spawns": {
+    "from_klatka": {"cell": [3, 2], "yaw": 90},
+    "from_piwnica": {"cell": [9, 3], "yaw": 270}
+  },
+  "doors": {
+    "klatka": {"stairs": [3, 1]},
+    "piwnica": {"cell": [10, 3], "wall": "E", "model": "door_metal", "codelock": true}
+  },
+  "objects": {
+    "n07": {"model": "note_flat", "pos": [5.5, 0.86, 1.4], "yaw": 5},
+    "kosz_pralnia": {"model": "basket", "cell": [7, 1], "against": "N"},
+    "g_widzi": {"model": "graffiti", "cell": [7, 1], "wall": "N", "h": 1.85, "width": 3.2},
+    "fuse_b": {"model": "drain", "pos": [6.0, 0.0, 3.0]},
+    "n08": {"model": "note_wall", "cell": [5, 4], "wall": "S", "h": 1.5},
+    "pralki": {"model": "washer_stack", "cell": [8, 4], "against": "S"},
+    "frania": {"model": "frania", "cell": [2, 4], "against": "S"},
+    "okienko_pralnia": {"model": "window_high", "cell": [9, 1], "wall": "N", "h": 2.2}
+  },
+  "props": [
+    {"model": "washer", "cell": [5, 1], "against": "N"},
+    {"model": "washer", "cell": [4, 1], "against": "N"},
+    {"model": "clothesline", "from": [2.0, 2.6], "to": [10.0, 2.6]},
+    {"model": "sheet", "pos": [4.5, 0, 2.6]},
+    {"model": "sheet", "pos": [7.8, 0, 2.6]},
+    {"model": "pipe_h", "from": [1.0, 0.3], "to": [11.0, 0.3], "h": 2.4},
+    {"model": "sink_big", "cell": [10, 1], "against": "N"},
+    {"model": "bucket", "pos": [9.7, 0, 4.4]}
+  ]
+}

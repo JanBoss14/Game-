@@ -1,0 +1,29 @@
+{
+  "id": "pokoj7",
+  "map": [
+    "######",
+    "#....#",
+    "#....#",
+    "#....#",
+    "######"
+  ],
+  "height": 2.4,
+  "mat": {"wall": "wall_room7", "floor": "floor_concrete", "ceil": "ceil_concrete"},
+  "lamps": [],
+  "candles": [[3.6, 0.02, 3.5]],
+  "spawns": {
+    "from_piwnica": {"cell": [1, 2], "yaw": 90}
+  },
+  "doors": {
+    "piwnica": {"cell": [1, 2], "wall": "W", "model": "door7"}
+  },
+  "objects": {
+    "rysunki": {"model": "drawings", "cell": [2, 1], "wall": "N", "h": 1.3, "along": 0.5},
+    "n10": {"model": "note_flat", "pos": [2.6, 0.01, 2.7], "yaw": 35},
+    "kasia": {"model": "bed", "cell": [4, 2], "against": "E", "dz": 0.2}
+  },
+  "props": [
+    {"model": "toys", "pos": [1.6, 0, 1.4]},
+    {"model": "chalk_circle", "pos": [2.6, 0.006, 2.6]}
+  ]
+}

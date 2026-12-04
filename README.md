@@ -27,6 +27,30 @@ W PyCharmie: Settings → Project → Python Interpreter → wskaż `.venv/bin/p
 | F5 | odśwież grafiki |
 | Esc | pauza |
 
+## Wersja 3D (eksperymentalna)
+Ta sama historia w pierwszej osobie, w stylu low-poly PS1 (Ursina/Panda3D). Pakiet `game3d/`, dane `data/rooms3d/`
+i `data/unease3d.json`; teksty, notatki, zagadki, dźwięki i font są wspólne z wersją 2D, która zostaje bez zmian.
+```
+.venv/bin/pip install -r requirements3d.txt
+.venv/bin/python main3d.py          # ekran tytułowy
+.venv/bin/python main3d.py --game   # od razu gra
+```
+| Klawisz | Akcja |
+|---|---|
+| W/S/A/D, strzałki | ruch |
+| mysz | rozglądanie się |
+| Shift | bieg |
+| F | latarka |
+| R | wymiana baterii |
+| E / lewy przycisk | interakcja |
+| Q | ukryj się / wyjdź z kryjówki |
+| Tab / N | notatnik |
+| cyfry, Enter | zamek szyfrowy i skrzynka bezpieczników |
+| F11 | pełny ekran |
+| Esc | pauza |
+
+Tekstury 3D są generowane w locie. Plik `assets/textures3d/<nazwa>.png` (np. `wall_flat.png`) podmienia wygenerowaną teksturę.
+
 ## O grze
 Zima, trzeci dzień blackoutu w bloku numer 12. Radio twierdzi, że wszystkich ewakuowano. Twoja siostra Kasia
 wyszła w nocy sprawdzić, kto chodzi po klatce, i nie wróciła. W ciemności coś chodzi za tobą. Widać to tylko przy zgaszonej latarce, a światło je rozwiewa i zjada baterię. Siedem pomieszczeń,
@@ -48,6 +72,7 @@ Font: Pixelify Sans (licencja OFL, `assets/fonts/OFL.txt`) z dorysowanymi glifam
 pip install pytest fonttools
 python -m pytest tests -q
 python tests/bot.py      # bot przechodzi grę obiema ścieżkami i wypisuje statystyki
+python tests/bot3d.py    # to samo w wersji 3D (sama logika, bez okna)
 ```
 Testy sprawdzają spójność danych JSON, glify fontu, obecność assetów oraz pełne przejście do obu zakończeń,
 złapanie i powrót do punktu kontrolnego, ukrywanie się, rozwiewanie Widma światłem i grę bez żadnych assetów.

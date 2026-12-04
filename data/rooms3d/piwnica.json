@@ -1,0 +1,41 @@
+{
+  "id": "piwnica",
+  "map": [
+    "###############",
+    "#.............#",
+    "#.............#",
+    "#.............#",
+    "#cc.ccc.cccc.c#",
+    "#cc.ccc.cccc.c#",
+    "###############"
+  ],
+  "height": 2.45,
+  "mat": {"wall": "wall_concrete", "floor": "floor_dirt", "ceil": "ceil_concrete"},
+  "lamps": [[3.5, 2.5], [8.0, 2.5], [12.0, 2.5]],
+  "spawns": {
+    "from_pralnia": {"cell": [1, 2], "yaw": 90},
+    "from_pokoj7": {"cell": [12, 2], "yaw": 270}
+  },
+  "doors": {
+    "pralnia": {"cell": [1, 2], "wall": "W", "model": "door_metal"},
+    "pokoj7": {"cell": [13, 2], "wall": "E", "model": "door7"}
+  },
+  "objects": {
+    "n09": {"model": "notches", "cell": [3, 1], "wall": "N", "h": 0.9},
+    "skrzynia_piwnica": {"model": "chest", "cell": [5, 1], "against": "N"},
+    "g_schemat": {"model": "graffiti", "cell": [8, 1], "wall": "N", "h": 2.05, "width": 3.0},
+    "skrzynka": {"model": "fusebox", "cell": [8, 1], "wall": "N", "h": 1.35},
+    "g_nie_sam": {"model": "graffiti", "cell": [11, 1], "wall": "N", "h": 1.55, "width": 3.6, "big": true},
+    "komorka": {"model": "cage_gate", "cell": [7, 4], "wall": "N"}
+  },
+  "props": [
+    {"model": "pipe_h", "from": [1.0, 1.25], "to": [14.0, 1.25], "h": 2.25},
+    {"model": "pipe_h", "from": [1.0, 1.45], "to": [14.0, 1.45], "h": 2.3},
+    {"model": "crates", "pos": [1.5, 0, 4.6]},
+    {"model": "crates", "pos": [5.5, 0, 5.3]},
+    {"model": "jars_shelf", "pos": [9.0, 0, 5.4]},
+    {"model": "bike", "pos": [4.6, 0, 4.6]},
+    {"model": "crates", "pos": [10.5, 0, 4.5]},
+    {"model": "crates", "pos": [13.4, 0, 5.4]}
+  ]
+}

@@ -1,4 +1,5 @@
 """Bot przechodzący grę prawdziwym wejściem (wciśnięcia klawiszy), bez okna i dźwięku."""
+import random
 import os
 import sys
 from pathlib import Path
@@ -114,7 +115,8 @@ class Bot:
         self.press("puzzle_confirm", 70)
 
 
-def playthrough(good=True, log=False):
+def playthrough(good=True, log=False, seed=7):
+    random.seed(seed)  # deterministyczne zdarzenia niepokoju
     b = Bot(log)
     b.wait(1.0)
     st = b.st
@@ -193,7 +195,13 @@ def playthrough(good=True, log=False):
     assert "power_on" in st.flags, "prąd nie wrócił"
     b.wait(POWER_WAIT)
     assert "door7_released" in st.flags and "power_on" not in st.flags
-    b.wait(3.5)  # latarka wraca i rozwiewa Widmo
+    e = b.sc.entity  # jak gracz: odwraca się w stronę Widma, latarka wraca i je rozwiewa
+    if e.mode in ("stalk", "chase"):
+        key = "right" if e.x > b.sc.player.x else "left"
+        b.app.input.hold(key, True)
+        b.tick(2)
+        b.app.input.hold(key, False)
+    b.wait(3.5)
     b.door("pokoj7", expect_room="piwnica")  # klucz: przekręcenie
     b.door("pokoj7")
     if good:

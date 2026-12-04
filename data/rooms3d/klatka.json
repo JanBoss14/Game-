@@ -1,0 +1,38 @@
+{
+  "id": "klatka",
+  "map": [
+    "##############",
+    "#............#",
+    "#............#",
+    "#.......SSSS##",
+    "##############"
+  ],
+  "height": 2.8,
+  "mat": {"wall": "wall_stair", "floor": "floor_terrazzo", "ceil": "ceil_plaster"},
+  "stairs": {"dir": "down", "toward": "E"},
+  "lamps": [[3.5, 2.0], [9.5, 2.0]],
+  "spawns": {
+    "from_mieszkanie": {"cell": [1, 2], "yaw": 90},
+    "from_sasiadka": {"cell": [4, 2], "yaw": 180},
+    "from_pralnia": {"cell": [7, 2], "yaw": 270}
+  },
+  "doors": {
+    "mieszkanie": {"cell": [1, 2], "wall": "W", "model": "door_4"},
+    "sasiadka": {"cell": [4, 3], "wall": "S", "model": "door_ajar"},
+    "pralnia": {"stairs": [8, 3]}
+  },
+  "objects": {
+    "n03": {"model": "notice", "cell": [2, 1], "wall": "N", "h": 1.45},
+    "g_dzien": {"model": "graffiti", "cell": [5, 1], "wall": "N", "h": 1.9, "width": 3.0},
+    "licznik": {"model": "meter", "cell": [6, 3], "wall": "S", "h": 1.7},
+    "wneka_klatka": {"model": "mailboxes", "cell": [2, 3], "against": "S"},
+    "g_radio": {"model": "graffiti", "cell": [10, 1], "wall": "N", "h": 1.5, "width": 2.6},
+    "okno_klatka": {"model": "window", "cell": [12, 1], "wall": "E", "h": 1.6, "along": 0.5}
+  },
+  "props": [
+    {"model": "railing", "from": [8, 3], "to": [12, 3], "wall": "N"},
+    {"model": "pipe_v", "cell": [7, 1], "wall": "N", "along": 0.4},
+    {"model": "radiator", "cell": [12, 2], "wall": "E", "h": 0.45},
+    {"model": "plant_dead", "cell": [11, 2], "against": "E"}
+  ]
+}

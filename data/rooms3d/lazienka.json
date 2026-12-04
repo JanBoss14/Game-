@@ -1,0 +1,31 @@
+{
+  "id": "lazienka",
+  "map": [
+    "#####",
+    "#...#",
+    "#...#",
+    "#...#",
+    "#####"
+  ],
+  "height": 2.5,
+  "mat": {"wall": "wall_tile", "floor": "floor_tile", "ceil": "ceil_plaster"},
+  "lamps": [[2.5, 2.5]],
+  "spawns": {
+    "from_sasiadka": {"cell": [1, 2], "yaw": 90}
+  },
+  "doors": {
+    "sasiadka": {"cell": [1, 2], "wall": "W", "model": "door_bath"}
+  },
+  "objects": {
+    "lustro": {"model": "mirror", "cell": [2, 1], "wall": "N", "h": 1.55},
+    "szafka_lazienka": {"model": "sink_cabinet", "cell": [2, 1], "against": "N"},
+    "n06": {"model": "note_wall", "cell": [2, 1], "wall": "N", "h": 1.6, "along": 0.52},
+    "zaslona_prysznic": {"model": "shower", "cell": [3, 3], "against": "E"}
+  },
+  "props": [
+    {"model": "toilet", "cell": [1, 1], "against": "N"},
+    {"model": "pipe_v", "cell": [3, 1], "wall": "N", "along": 0.3},
+    {"model": "towel", "cell": [3, 2], "wall": "E", "h": 1.3},
+    {"model": "bucket", "cell": [1, 3], "against": "S"}
+  ]
+}
