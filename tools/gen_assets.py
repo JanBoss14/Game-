@@ -1549,6 +1549,297 @@ def ending_bad():
 
 # --------------------------------------------------------------------------------------------
 
+# --------------------------------------------------------------------------------------------
+# film końcowy: widok z łóżka (pierwsza osoba), trochę dokładniej niż tła gry
+# --------------------------------------------------------------------------------------------
+
+def soft_light(s, poly, color, alpha):
+    """Plama światła (np. słońce z okna) nakładana addytywnie."""
+    layer = pygame.Surface(s.get_size(), pygame.SRCALPHA)
+    pygame.draw.polygon(layer, (*color, alpha), poly)
+    small = pygame.transform.smoothscale(layer, (s.get_width() // 4, s.get_height() // 4))
+    layer = pygame.transform.smoothscale(small, s.get_size())
+    s.blit(layer, (0, 0), special_flags=pygame.BLEND_RGBA_ADD)
+
+
+def fp_pokoj() -> pygame.Surface:
+    """Pokój bohatera widziany z łóżka: okno ze śniegiem w słońcu, drzwi na wprost (x=300, podłoga y=200)."""
+    W, H, F = 480, 270, 200
+    s = surf(W, H, (0, 0, 0))
+    # sufit z lampą
+    noise_fill(s, (0, 0, W, 32), (214, 204, 186), 4, 801, 5)
+    for y in range(32, 40):
+        line = pygame.Surface((W, 1), pygame.SRCALPHA)
+        line.fill((60, 40, 20, int(50 * (1 - (y - 32) / 8))))
+        s.blit(line, (0, y))
+    L(s, (176, 164, 146), (0, 32), (W, 32))
+    L(s, (60, 50, 40), (240, 0), (240, 12))
+    pygame.draw.polygon(s, (226, 150, 86), [(226, 24), (254, 24), (248, 12), (232, 12)])
+    L(s, (250, 196, 130), (226, 24), (254, 24))
+    L(s, (176, 108, 60), (232, 12), (248, 12))
+    # tapeta: ciepły krem w drobne listki
+    noise_fill(s, (0, 33, W, F - 33), (206, 186, 150), 4, 802, 8)
+    rng = random.Random(803)
+    for x in range(4, W, 12):
+        L(s, (198, 178, 142), (x, 33), (x, F))
+        for y in range(40 + (x // 12 % 2) * 6, F, 12):
+            P(s, (176, 150, 112), x + 6, y)
+            P(s, (184, 160, 120), x + 5, y + 1)
+            P(s, (184, 160, 120), x + 7, y - 1)
+    # lampki na sznurku pod sufitem
+    for i, x in enumerate(range(8, W, 18)):
+        y = 40 + int(5 * math.sin(i * 1.3) + 5 * abs(math.sin((x - 8) / 90 * math.pi)))
+        if i:
+            L(s, (90, 70, 50), (x - 18, py), (x, y))
+        py = y
+        col = ((255, 214, 140), (250, 180, 120), (255, 236, 180))[i % 3]
+        pygame.draw.circle(s, shade(col, 0.85), (x, y + 2), 2)
+        P(s, (255, 250, 230), x, y + 1)
+    # okno: śnieg w słońcu, bloki w oddali
+    win = pygame.Rect(36, 58, 116, 96)
+    sky = pygame.Surface(win.size)
+    for y in range(win.height):
+        t = y / win.height
+        L(sky, mix((156, 196, 232), (232, 232, 220), t), (0, y), (win.width, y))
+    for bx, bw, bh, col in ((4, 30, 38, (150, 160, 180)), (40, 26, 30, (164, 172, 188)), (70, 40, 44, (144, 154, 176))):
+        R(sky, col, (bx, win.height - 18 - bh, bw, bh))
+        R(sky, (244, 246, 250), (bx - 1, win.height - 20 - bh, bw + 2, 3))
+        for wy in range(win.height - 14 - bh, win.height - 22, 6):
+            for wx in range(bx + 3, bx + bw - 3, 6):
+                R(sky, shade(col, 0.82), (wx, wy, 3, 3))
+    R(sky, (238, 240, 244), (0, win.height - 20, win.width, 20))
+    for i in range(0, win.width, 7):  # zaspy
+        pygame.draw.circle(sky, (248, 250, 252), (i, win.height - 19), 5)
+    for tx in (26, 92):  # drzewa w szronie
+        L(sky, (110, 96, 90), (tx, win.height - 18), (tx, win.height - 44), 2)
+        for k in range(5):
+            L(sky, (220, 226, 234), (tx, win.height - 26 - k * 4), (tx + (k % 2 * 2 - 1) * (8 - k), win.height - 32 - k * 4))
+    pygame.draw.circle(sky, (255, 250, 226), (98, 14), 9)
+    s.blit(sky, win.topleft)
+    R(s, (236, 232, 222), (win.x - 5, win.y - 5, win.width + 10, 5))
+    R(s, (236, 232, 222), (win.x - 5, win.bottom, win.width + 10, 6))
+    R(s, (236, 232, 222), (win.x - 5, win.y, 5, win.height))
+    R(s, (236, 232, 222), (win.right, win.y, 5, win.height))
+    R(s, (228, 222, 210), (win.centerx - 2, win.y, 4, win.height))
+    R(s, (228, 222, 210), (win.x, win.y + 34, win.width, 3))
+    R(s, (250, 248, 240), (win.x - 8, win.bottom + 2, win.width + 16, 4))  # parapet
+    L(s, (190, 184, 170), (win.x - 8, win.bottom + 6), (win.right + 8, win.bottom + 6))
+    pygame.draw.ellipse(s, (180, 92, 62), (win.x + 6, win.bottom - 9, 12, 12))  # doniczka
+    for k in range(5):
+        L(s, (84, 140, 70), (win.x + 12, win.bottom - 4), (win.x + 6 + k * 3, win.bottom - 16 - (k % 2) * 4), 2)
+    # zasłony
+    for cx, d in ((win.x - 14, 1), (win.right + 2, -1)):
+        pygame.draw.polygon(s, (204, 112, 70), [(cx, 46), (cx + 14, 46), (cx + 14 + d * 2, F - 34), (cx - d * 4, F - 30)])
+        for k in range(3):
+            L(s, (176, 90, 56), (cx + 3 + k * 4, 48), (cx + 2 + k * 4 + d, F - 32))
+    L(s, (120, 90, 60), (win.x - 18, 46), (win.right + 18, 46), 2)
+    # kaloryfer ze skarpetkami
+    radiator(s, win.x + 22, 168, 72, 24, (232, 228, 216))
+    for sx, col in ((win.x + 32, (200, 70, 60)), (win.x + 50, (70, 110, 170)), (win.x + 70, (230, 190, 70))):
+        pygame.draw.polygon(s, col, [(sx, 166), (sx + 7, 166), (sx + 7, 182), (sx + 12, 186), (sx + 12, 190), (sx + 2, 190), (sx, 184)])
+        R(s, shade(col, 1.25), (sx, 166, 7, 3))
+    # plakaty
+    R(s, (40, 46, 80), (172, 64, 54, 62))
+    for k in range(40):
+        P(s, (230, 230, 240), 174 + rng.randrange(50), 66 + rng.randrange(40))
+    pygame.draw.circle(s, (224, 150, 80), (199, 92), 11)
+    pygame.draw.ellipse(s, (240, 210, 150), (184, 89, 30, 6), 1)
+    R(s, (230, 220, 200), (175, 112, 48, 11))
+    text(s, "KOSMOS", (177, 111), (60, 50, 80), 10)
+    R(s, (230, 226, 214), (356, 52, 40, 30))
+    R(s, (120, 170, 120), (359, 55, 34, 18))
+    pygame.draw.polygon(s, (90, 130, 90), [(359, 73), (372, 60), (384, 73)])
+    for k in range(3):
+        L(s, (110, 100, 90), (360, 76 + k * 2), (392 - k * 6, 76 + k * 2))
+    # drzwi na wprost (same drzwi rysuje gra jako prop_door)
+    R(s, (150, 112, 78), (294, F - 70, 44, 70))
+    R(s, (178, 136, 96), (296, F - 68, 40, 68))
+    L(s, (206, 164, 120), (296, F - 68), (335, F - 68))
+    R(s, (54, 44, 40), (300, F - 64, 32, 64))
+    R(s, (230, 220, 200), (342, 120, 6, 9))  # włącznik
+    P(s, (150, 140, 120), 345, 123)
+    # regał z książkami i grami
+    sh = pygame.Rect(388, 88, 78, 112)
+    R(s, (128, 88, 58), sh)
+    R(s, (98, 66, 44), sh.inflate(-6, -6))
+    for k, y in enumerate(range(sh.y + 3, sh.bottom - 4, 27)):
+        R(s, (150, 106, 70), (sh.x, y + 24, sh.width, 3))
+        x = sh.x + 4
+        while x < sh.right - 8:
+            bw = rng.randint(3, 6)
+            bh = rng.randint(14, 22)
+            col = rng.choice(((180, 60, 50), (60, 100, 150), (210, 170, 70), (80, 130, 80), (200, 120, 140), (230, 220, 200)))
+            R(s, col, (x, y + 24 - bh, bw, bh))
+            L(s, shade(col, 1.3), (x, y + 24 - bh), (x, y + 23))
+            x += bw + rng.choice((0, 0, 1))
+            if k == 1 and x > sh.x + 40:
+                R(s, (40, 60, 120), (x + 2, y + 6, 16, 18))  # pudełko z grą
+                R(s, (230, 80, 60), (x + 4, y + 9, 12, 5))
+                break
+    pygame.draw.circle(s, (90, 150, 80), (sh.x + 60, sh.y - 6), 8)
+    R(s, (200, 110, 70), (sh.x + 55, sh.y - 2, 10, 6))
+    # podłoga: deski zbiegające się w perspektywie, dywan
+    noise_fill(s, (0, F, W, H - F), (176, 124, 78), 6, 804, 6)
+    vx, vy = 240, 120
+    for k in range(-14, 15):
+        x0 = vx + k * 40
+        x_at_f = vx + (x0 - vx) * (F - vy) / (H - vy)
+        L(s, (140, 96, 58), (int(x_at_f), F), (x0, H))
+    for y in (206, 214, 226, 242, 262):
+        L(s, (156, 108, 66), (0, y), (W, y))
+    R(s, (236, 230, 216), (0, F - 5, W, 5))
+    L(s, (200, 190, 170), (0, F), (W, F))
+    pygame.draw.ellipse(s, (170, 70, 70), (150, 214, 190, 52))
+    pygame.draw.ellipse(s, (220, 170, 90), (162, 220, 166, 40))
+    pygame.draw.ellipse(s, (90, 120, 160), (180, 226, 130, 28))
+    pygame.draw.ellipse(s, (230, 220, 196), (206, 234, 78, 12))
+    # słońce z okna na ścianie i podłodze
+    soft_light(s, [(152, 70), (230, 96), (236, 196), (156, 160)], (90, 70, 30), 120)
+    soft_light(s, [(120, 200), (230, 200), (330, 270), (150, 270)], (90, 66, 30), 110)
+    soft_light(s, [(win.x, win.y), (win.right, win.y), (win.right, win.bottom), (win.x, win.bottom)], (60, 50, 30), 90)
+    return s
+
+
+def fp_koldra() -> pygame.Surface:
+    """Brzeg kołdry na pierwszym planie (480x80), nad nim przezroczysto."""
+    W, H = 480, 80
+    s = surf(W, H)
+    base = np.array((232, 218, 222), np.float32)
+    arr = np.zeros((W, H, 4), np.uint8)
+    xs = np.arange(W)
+    top = 18 + 7 * np.sin(xs / 61.0) + 4 * np.sin(xs / 23.0 + 1.3) + 10 * ((xs - 240) / 240.0) ** 2
+    fold = 0.82 + 0.12 * np.sin(xs / 17.0) + 0.08 * np.sin(xs / 7.0 + 2)
+    rng = np.random.default_rng(805)
+    for y in range(H):
+        inside = y >= top
+        depth = np.clip((y - top) / 30.0, 0, 1)
+        k = fold * (0.86 + 0.14 * depth)
+        check = ((xs // 14 + int(y // 9)) % 2 == 0)
+        col = base * k[:, None] * np.where(check, 1.0, 0.93)[:, None]
+        col += rng.normal(0, 2.5, (W, 1))
+        edge = np.abs(y - top) < 1.5
+        col = np.where(edge[:, None], col * 0.72, col)
+        arr[:, y, :3] = np.clip(col, 0, 255).astype(np.uint8)
+        arr[:, y, 3] = np.where(inside, 255, 0)
+    rgb = pygame.surfarray.pixels3d(s)
+    rgb[:, :, :] = arr[:, :, :3]
+    del rgb
+    alpha = pygame.surfarray.pixels_alpha(s)
+    alpha[:, :] = arr[:, :, 3]
+    del alpha
+    for x in range(0, W, 46):  # gwiazdki na poszewce
+        y = int(top[min(W - 1, x + 20)]) + 16 + (x // 46 % 2) * 14
+        for dx, dy in ((0, -2), (-2, 0), (2, 0), (0, 2), (0, 0)):
+            P(s, (240, 200, 110), x + 20 + dx, y + dy)
+    return s
+
+
+def fp_siostra() -> pygame.Surface:
+    """Siostra przodem, z tacą (kakao, kanapki), 128x268; gra skaluje ją, kiedy podchodzi do łóżka."""
+    W, H = 128, 268
+    s = surf(W, H)
+    skin, skin_d = (236, 194, 166), (208, 160, 134)
+    hair, hair_l = (86, 52, 36), (124, 80, 52)
+    sweater, sweater_d, sweater_l = (218, 162, 66), (184, 128, 48), (238, 192, 102)
+    jeans, jeans_d = (78, 98, 140), (58, 74, 108)
+    cx = 64
+    # włosy z tyłu (do ramion)
+    pygame.draw.ellipse(s, hair, (cx - 30, 8, 60, 66))
+    R(s, hair, (cx - 30, 40, 60, 46))
+    # nogi i kapcie
+    R(s, jeans, (cx - 22, 176, 20, 74))
+    R(s, jeans, (cx + 2, 176, 20, 74))
+    L(s, jeans_d, (cx - 1, 182), (cx - 1, 250), 2)
+    L(s, jeans_d, (cx - 20, 190), (cx - 18, 248))
+    L(s, jeans_d, (cx + 19, 190), (cx + 17, 248))
+    for fx in (cx - 26, cx + 2):
+        pygame.draw.ellipse(s, (232, 150, 160), (fx, 246, 26, 16))
+        pygame.draw.ellipse(s, (250, 196, 200), (fx + 6, 247, 14, 7))
+    # sweter
+    body = [(cx - 30, 86), (cx + 30, 86), (cx + 32, 182), (cx - 32, 182)]
+    pygame.draw.polygon(s, sweater, body)
+    for x in range(cx - 28, cx + 30, 5):  # splot
+        L(s, sweater_d, (x, 92), (x + (x - cx) // 14, 180))
+    R(s, sweater_d, (cx - 32, 172, 64, 10))
+    for x in range(cx - 30, cx + 30, 3):
+        L(s, sweater, (x, 173), (x, 181))
+    pygame.draw.polygon(s, sweater_l, [(cx - 14, 78), (cx + 14, 78), (cx + 16, 92), (cx - 16, 92)])  # golf
+    L(s, sweater_d, (cx - 15, 86), (cx + 15, 86))
+    # ręce do tacy
+    for side in (-1, 1):
+        sh = (cx + side * 30, 92)
+        el = (cx + side * 40, 130)
+        hand = (cx + side * 46, 150)
+        L(s, sweater, sh, el, 13)
+        L(s, sweater, el, hand, 12)
+        L(s, sweater_d, (sh[0] + side * 5, sh[1] + 6), (el[0] + side * 5, el[1]), 2)
+        R(s, sweater_l, (hand[0] - 6, hand[1] - 9, 12, 5))  # mankiet
+    # głowa
+    R(s, skin_d, (cx - 7, 62, 14, 18))
+    pygame.draw.ellipse(s, skin, (cx - 22, 18, 44, 54))
+    pygame.draw.ellipse(s, skin_d, (cx - 22, 42, 6, 12))
+    pygame.draw.ellipse(s, skin_d, (cx + 16, 42, 6, 12))
+    # grzywka i pasma
+    pygame.draw.ellipse(s, hair, (cx - 25, 10, 50, 30))
+    pygame.draw.polygon(s, hair, [(cx - 24, 24), (cx - 4, 22), (cx - 12, 36), (cx - 23, 40)])
+    pygame.draw.polygon(s, hair, [(cx + 24, 24), (cx + 2, 22), (cx + 10, 34), (cx + 23, 40)])
+    R(s, hair, (cx - 27, 34, 7, 46))
+    R(s, hair, (cx + 20, 34, 7, 46))
+    for k in range(5):
+        L(s, hair_l, (cx - 16 + k * 7, 14), (cx - 18 + k * 7, 24))
+    P(s, hair_l, cx + 9, 13)
+    # twarz: oczy, łagodne brwi, rumieńce, uśmiech
+    for side, ex in ((-1, cx - 10), (1, cx + 10)):
+        L(s, hair, (ex - 3, 37), (ex, 36))
+        L(s, hair, (ex, 36), (ex + 3, 37))
+        P(s, hair, ex + side * 4, 38)
+        R(s, (250, 246, 240), (ex - 3, 43, 7, 6))
+        R(s, (70, 48, 36), (ex - 1, 43, 4, 6))
+        R(s, (30, 20, 18), (ex, 44, 2, 4))
+        P(s, (255, 255, 255), ex + 1, 44)
+        L(s, (60, 40, 32), (ex - 3, 42), (ex + 3, 42))
+        P(s, (60, 40, 32), ex + side * 4, 43)
+    for bx in (cx - 15, cx + 8):
+        pygame.draw.ellipse(s, (242, 164, 152), (bx, 51, 8, 5))
+    P(s, skin_d, cx, 51)
+    P(s, skin_d, cx + 1, 53)
+    for x in range(-6, 7):  # uśmiech: łuk w górę na końcach
+        P(s, (160, 76, 72), cx + x, 58 + int(2.2 * (1 - (x / 6) ** 2)))
+    P(s, (160, 76, 72), cx - 7, 57)
+    P(s, (160, 76, 72), cx + 7, 57)
+    # taca w perspektywie
+    tray_far = [(cx - 48, 136), (cx + 48, 136)]
+    tray_near = [(cx - 56, 156), (cx + 56, 156)]
+    pygame.draw.polygon(s, (162, 108, 64), [tray_far[0], tray_far[1], tray_near[1], tray_near[0]])
+    pygame.draw.polygon(s, (186, 130, 80), [(cx - 44, 138), (cx + 44, 138), (cx + 50, 152), (cx - 50, 152)])
+    R(s, (120, 76, 44), (cx - 56, 156, 112, 5))
+    L(s, (200, 150, 96), (cx - 48, 136), (cx + 48, 136))
+    # talerz z kanapkami
+    pygame.draw.ellipse(s, (226, 226, 220), (cx - 6, 138, 46, 14))
+    pygame.draw.ellipse(s, (244, 244, 240), (cx - 2, 139, 38, 10))
+    for k, sx in enumerate((cx + 2, cx + 18)):
+        pygame.draw.polygon(s, (226, 182, 112), [(sx, 146), (sx + 16, 146), (sx + 8, 132 - k * 2)])
+        L(s, (242, 214, 90), (sx + 1, 143), (sx + 15, 143), 2)
+        L(s, (110, 170, 80), (sx + 2, 141), (sx + 14, 141))
+        L(s, (176, 130, 70), (sx, 146), (sx + 8, 132 - k * 2))
+    # kubek kakao z parą
+    R(s, (240, 236, 226), (cx - 38, 124, 20, 22))
+    pygame.draw.ellipse(s, (240, 236, 226), (cx - 38, 142, 20, 7))
+    R(s, (200, 70, 60), (cx - 38, 131, 20, 5))
+    pygame.draw.ellipse(s, (110, 70, 46), (cx - 37, 121, 18, 6))
+    pygame.draw.ellipse(s, (240, 236, 226), (cx - 38, 120, 20, 7), 1)
+    pygame.draw.arc(s, (240, 236, 226), (cx - 22, 126, 10, 12), -math.pi / 2, math.pi / 2, 3)
+    for k, sx in enumerate((cx - 32, cx - 25)):
+        for y in range(100, 118, 2):
+            P(s, (250, 250, 250), sx + int(2 * math.sin(y / 3 + k * 2)), y)
+    # dłonie na brzegach tacy
+    for side in (-1, 1):
+        hx = cx + side * 50
+        pygame.draw.ellipse(s, skin, (hx - 7, 142, 14, 16))
+        L(s, skin_d, (hx - 4, 150), (hx + 4, 150))
+    return outline(s, (46, 30, 28))
+
+
 def main():
     rs = rooms()
     for rid, fn in BG.items():
@@ -1559,6 +1850,9 @@ def main():
     save(player_sheet(), "sprites", "player")
     save(entity_sheet(), "sprites", "entity")
     save(jumpscare_face(), "images", "jumpscare_face")
+    save(fp_pokoj(), "images", "fp_pokoj")
+    save(fp_koldra(), "images", "fp_koldra")
+    save(fp_siostra(), "images", "fp_siostra")
     save(door((110, 66, 50)), "sprites", "prop_door")
     save(door((110, 66, 50), "4"), "sprites", "prop_door_4")
     save(door((120, 70, 52), "5", ajar=True), "sprites", "prop_door_ajar")

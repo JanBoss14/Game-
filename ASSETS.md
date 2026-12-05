@@ -34,17 +34,16 @@ Panorama miasta, bloki i autobus są rysowane w kodzie.
 `jumpscare_face.png`: twarz Widma z bliska, 2 klatki 120x136 w jednym wierszu (240x136), przezroczyste tło.
 Dźwięk: `assets/audio/jumpscare.ogg`.
 
-## Film końcowy (opcjonalne, `data/ending_film.json`)
-Film jest z pierwszej osoby: bohater leży w łóżku i patrzy w stronę drzwi swojego pokoju. Działa bez tych plików:
-brak tła lub siostry = prostokąt zastępczy z etykietą, brak kołdry = kształt rysowany w kodzie. Styl: „dark pixel art,
-first person view, same art style as a grimy Soviet panel block horror game, but this is a cozy, warm, clean family
-apartment on a sunny winter morning, golden morning light through the window, soft warm palette, Lone Survivor style”.
+## Film końcowy (`data/ending_film.json`)
+Film jest z pierwszej osoby: bohater leży w łóżku i patrzy w stronę drzwi swojego pokoju. Trzy obrazy rysuje
+`tools/gen_assets.py` (trochę dokładniej niż tła gry, w tej samej, ale ciepłej palecie); można je podmienić własnymi
+plikami o tych nazwach. Bez nich film nadal działa: tło i siostra to prostokąty zastępcze, kołdra to kształt z kodu.
 
 | Plik | Wymiar (gra) | Generuj | Opis |
 |---|---|---|---|
 | `images/fp_pokoj.png` | 480x270 | 1920x1088 | pokój nastolatka widziany z łóżka: na wprost drzwi z wyblakłą naklejką „7” (gra rysuje na nich `prop_door` w x=300, podłoga na y=200), okno ze śniegiem w słońcu, plakaty, półka, kaloryfer ze skarpetkami; u góry kawałek sufitu (kamera zaczyna od sufitu) |
 | `images/fp_koldra.png` | 480x80 | 1920x320 | brzeg kołdry na pierwszym planie, u dołu ekranu, przezroczyste tło nad kołdrą |
-| `images/fp_siostra.png` | 40x84 (gra powiększa do ok. 128x269) | 1024x1024 na zielonym tle | młodsza siostra, ok. 15–16 lat, ciepły sweter, przodem do patrzącego, trzyma tacę z kubkiem kakao i talerzem kanapek, uśmiech |
+| `images/fp_siostra.png` | 128x268 (gra skaluje od ok. 30x63 do 128x269) | 1024x1024 na zielonym tle | młodsza siostra, ok. 15–16 lat, ciepły sweter, przodem do patrzącego, trzyma tacę z kubkiem kakao i talerzem kanapek, uśmiech |
 
 Dźwięki filmu (`assets/audio/`, generowane w `tools/gen_audio.py`): `music_ending` (pozytywka, pętla),
 `ambient_morning` (ptaki i zegar, pętla), `door_knock`, `cups`.

@@ -47,7 +47,7 @@ Podgląd bez przechodzenia gry:
 ```
 python main.py --film
 ```
-Film działa bez nowych grafik (brakujące obrazy to prostokąty zastępcze); lista grafik do wygenerowania jest w `ASSETS.md`.
+Grafiki filmu (`fp_pokoj`, `fp_koldra`, `fp_siostra`) rysuje `tools/gen_assets.py`; opis w `ASSETS.md`.
 
 ## Jumpscare'y
 Trzy „zasłużone” momenty, w 2D i 3D, zawsze po działaniu gracza i w ciemności: złapanie przez Widmo (twarz rzuca się

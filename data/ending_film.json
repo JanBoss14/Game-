@@ -9,8 +9,8 @@
   },
   "warm": {
     "mult": [255, 200, 138],
-    "mult_strength": 0.4,
-    "add": [20, 11, 0],
+    "mult_strength": 0.15,
+    "add": [8, 4, 0],
     "grain": [0.6, 0.25],
     "vignette": [1.0, 0.5]
   },
@@ -66,7 +66,7 @@
       ],
       "events": [
         {"at_line": 1, "delay": 2.6, "id": "frame", "prop": "drzwi", "frame": 1},
-        {"at_line": 1, "delay": 3.0, "id": "walk", "actor": "kasia", "to": 236, "y_to": 330, "scale_to": 3.2, "duration": 4.5}
+        {"at_line": 1, "delay": 3.0, "id": "walk", "actor": "kasia", "to": 236, "y_to": 300, "scale_to": 3.2, "duration": 4.5}
       ],
       "lines": [
         {"type": "thought", "text": "…Jasno. Ciepło. Mój pokój."},
