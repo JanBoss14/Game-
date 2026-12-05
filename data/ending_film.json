@@ -9,178 +9,77 @@
   },
   "warm": {
     "mult": [255, 200, 138],
-    "mult_strength": 0.45,
-    "add": [22, 12, 0],
+    "mult_strength": 0.4,
+    "add": [20, 11, 0],
     "grain": [0.6, 0.25],
-    "vignette": [1.0, 0.45]
+    "vignette": [1.0, 0.5]
   },
   "shots": [
     {
-      "id": "pokoj7",
-      "bg": "bg_pokoj7",
-      "color": [30, 26, 30],
+      "id": "sen",
+      "bg": null,
+      "color": [0, 0, 0],
+      "eyes": [[0, 0]],
       "palette": "cold",
-      "camera": {"zoom_from": 1.0, "zoom_to": 1.15, "focus": [300, 190], "duration": 15},
-      "fade_in": 1.0,
-      "fade_out": 2.0,
-      "dur": 15,
-      "start": 1.5,
-      "hold": 2.5,
-      "light": {"ambient": [46, 40, 54], "flashlight": {"pos": [65, 187], "facing": 1}},
-      "props": [
-        {"id": "drzwi", "image": "prop_door7", "pos": [40, 156], "size": [32, 64], "frames": 2, "frame": 1, "label": "drzwi"},
-        {"id": "lozko", "image": "obj_lozko", "pos": [320, 186], "size": [64, 34], "label": "łóżko"}
-      ],
-      "actors": [
-        {"id": "ja", "sprite": "player", "x": 56, "facing": 1, "frame": 0, "label": "ja"}
-      ],
+      "fade_in": 0,
+      "fade_out": 0,
+      "start": 2.0,
+      "gap": 1.0,
+      "hold": 1.5,
       "sfx": [
-        {"at": 0, "id": "radio_static", "loop": true, "volume": 0.3, "fade": 0.2, "fade_out": 4},
-        {"at": 0, "id": "heartbeat", "loop": true, "volume": 0.5, "fade": 0.2, "fade_out": 6},
-        {"at_line": 2, "id": "flashlight_die", "volume": 0.35}
+        {"at": 0, "id": "radio_static", "loop": true, "volume": 0.25, "fade": 0.2, "fade_out": 5},
+        {"at": 0, "id": "heartbeat", "loop": true, "volume": 0.45, "fade": 0.2, "fade_out": 7}
       ],
       "lines": [
         {"type": "thought", "text": "Za drzwiami numer siedem nie było potwora."},
         {"type": "thought", "text": "Było łóżko. Moje łóżko."}
-      ],
-      "events": [
-        {"at_line": 2, "id": "flashlight_fade", "duration": 3}
-      ]
-    },
-    {
-      "id": "ciemnosc",
-      "bg": null,
-      "color": [0, 0, 0],
-      "overlay": "cut_blok_noc",
-      "overlay_alpha": 0.3,
-      "palette": "cold",
-      "fade_in": 1.5,
-      "fade_out": 1.5,
-      "start": 3.0,
-      "gap": 1.0,
-      "hold": 1.5,
-      "sfx": [
-        {"at": 2.0, "id": "music_ending", "loop": true, "volume": 0.45, "fade": 25}
-      ],
-      "lines": [
-        {"type": "thought", "text": "Znam ten blok. Babcia mieszkała pod siódemką."},
-        {"type": "thought", "text": "Każdej zimy jeździłem tam z młodą."},
-        {"type": "thought", "text": "Miała siedem lat, kiedy zgubiła się w piwnicy. Miałem jej pilnować."},
-        {"type": "thought", "text": "Szukali jej wszyscy. To ja znalazłem ją pierwszy… ale zapamiętałem tylko to, że ją zgubiłem."},
-        {"type": "thought", "text": "Radio, które kłamało, to był mój głos. Przez lata powtarzał: nie wracaj tam. Nie otwieraj."},
-        {"type": "thought", "text": "Zjawa przychodziła tylko w ciemności. Tam, gdzie chowałem wszystko, o czym nie chciałem myśleć."},
-        {"type": "thought", "text": "Dziesięć notatek. Dziesięć rzeczy, których nigdy jej nie powiedziałem."},
-        {"type": "thought", "text": "A wczoraj powiedziała, że wyjeżdża. Daleko. I znowu poczułem, że ją gubię."}
       ]
     },
     {
       "id": "pobudka",
-      "bg": "bg_dom_pokoj",
+      "bg": "fp_pokoj",
       "color": [150, 118, 86],
-      "overlay": "cut_pobudka",
-      "palette": {"from": "cold", "to": "warm", "delay": 2, "duration": 3},
-      "fade_in": 2.0,
-      "fade_out": 0,
-      "dur": 10,
-      "hold": 0,
-      "props": [
-        {"id": "lozko", "image": "obj_lozko", "pos": [40, 186], "size": [64, 34], "label": "łóżko", "hide_if": "cut_pobudka"},
-        {"id": "drzwi", "image": "prop_door", "pos": [404, 156], "size": [32, 64], "frames": 2, "frame": 0, "label": "drzwi", "hide_if": "cut_pobudka"}
-      ],
-      "sfx": [
-        {"at": 0, "id": "ambient_morning", "loop": true, "volume": 0.5, "fade": 3},
-        {"at": 1.0, "id": "music_ending", "loop": true, "volume": 0.0, "fade": 4},
-        {"at": 6.0, "id": "door_knock", "volume": 0.8},
-        {"at": 8.5, "id": "door_open", "volume": 0.6}
-      ],
-      "events": [
-        {"at": 8.5, "id": "frame", "prop": "drzwi", "frame": 1}
-      ]
-    },
-    {
-      "id": "siostra",
-      "bg": "bg_dom_pokoj",
-      "color": [150, 118, 86],
-      "overlay": "cut_pobudka",
-      "palette": "warm",
+      "palette": {"from": "cold", "to": "warm", "delay": 1.5, "duration": 4},
+      "eyes": [[0, 0], [1.2, 0], [2.6, 0.3], [3.4, 0.08], [5.0, 0.65], [5.8, 0.5], [7.5, 1.0]],
+      "blur": [[0, 1.0], [4.0, 0.7], [8.5, 0.0]],
+      "camera": {"zoom_from": 1.3, "zoom_to": 1.05, "focus": [240, 40], "pan_y": 110, "duration": 9},
       "fade_in": 0,
-      "fade_out": 1.5,
-      "start": 2.6,
-      "hold": 1.5,
+      "fade_out": 3.0,
+      "start": 8.5,
+      "hold": 2.5,
       "props": [
-        {"id": "lozko", "image": "obj_lozko", "pos": [40, 186], "size": [64, 34], "label": "łóżko", "hide_if": "cut_pobudka"},
-        {"id": "drzwi", "image": "prop_door", "pos": [404, 156], "size": [32, 64], "frames": 2, "frame": 1, "label": "drzwi", "hide_if": "cut_pobudka"}
+        {"id": "drzwi", "image": "prop_door", "pos": [300, 136], "size": [32, 64], "frames": 2, "frame": 0, "label": "drzwi"},
+        {"id": "koldra", "image": "fp_koldra", "pos": [0, 190], "size": [480, 80], "front": true, "optional": true,
+         "fallback": {"shape": "ellipse", "pos": [-60, 214], "size": [600, 140], "colors": [[88, 66, 60], [112, 84, 74]]}}
       ],
       "actors": [
-        {"id": "kasia", "sprite": "siostra", "x": 420, "facing": -1, "frame": 0, "label": "siostra", "hide_if": "cut_pobudka"}
+        {"id": "kasia", "image": "fp_siostra", "size": [40, 84], "x": 316, "y": 200, "scale": 0.75,
+         "label": "siostra", "hidden_until_walk": true}
+      ],
+      "sfx": [
+        {"at": 0, "id": "ambient_morning", "loop": true, "volume": 0.5, "fade": 5},
+        {"at": 4.0, "id": "music_ending", "loop": true, "volume": 0.3, "fade": 12},
+        {"at_line": 1, "delay": 0.6, "id": "door_knock", "volume": 0.8},
+        {"at_line": 1, "delay": 2.6, "id": "door_open", "volume": 0.6},
+        {"at_line": 7, "delay": 0.2, "id": "cups", "volume": 0.7},
+        {"at_line": 10, "id": "music_ending", "loop": true, "volume": 0.75, "fade": 4}
       ],
       "events": [
-        {"at": 0, "id": "walk", "actor": "kasia", "to": 300, "duration": 2.4}
+        {"at_line": 1, "delay": 2.6, "id": "frame", "prop": "drzwi", "frame": 1},
+        {"at_line": 1, "delay": 3.0, "id": "walk", "actor": "kasia", "to": 236, "y_to": 330, "scale_to": 3.2, "duration": 4.5}
       ],
       "lines": [
+        {"type": "thought", "text": "…Jasno. Ciepło. Mój pokój."},
+        {"type": "pause", "duration": 7.5},
         {"type": "say", "who": "KASIA", "text": "Wstawaj, śpiochu. Kakao stygnie."},
         {"type": "thought", "text": "…Jest. Naprawdę tu jest."},
         {"type": "say", "who": "JA", "text": "Jesteś."},
         {"type": "say", "who": "KASIA", "text": "No a gdzie mam być? Krzyczałeś przez sen. Coś o drzwiach."},
         {"type": "say", "who": "JA", "text": "Śnił mi się blok babci."},
-        {"type": "say", "who": "KASIA", "text": "Znowu? Chodź jeść, bo ci wszystko zjem."}
-      ]
-    },
-    {
-      "id": "sniadanie",
-      "bg": "bg_dom_kuchnia",
-      "color": [160, 132, 92],
-      "palette": "warm",
-      "camera": {"zoom_from": 1.1, "zoom_to": 1.1, "focus": [220, 135], "pan_x": 40, "duration": 30},
-      "fade_in": 1.5,
-      "fade_out": 1.5,
-      "start": 2.0,
-      "hold": 2.0,
-      "props": [
-        {"id": "radio", "image": "prop_radio", "pos": [330, 122], "size": [24, 16], "frames": 2, "frame": 1, "label": "radio"}
-      ],
-      "actors": [
-        {"id": "ja", "sprite": "player", "x": 196, "facing": 1, "frame": 9, "label": "ja"},
-        {"id": "kasia", "sprite": "siostra", "x": 250, "facing": -1, "frame": 0, "label": "siostra"}
-      ],
-      "sfx": [
-        {"at": 0.5, "id": "cups", "volume": 0.7},
-        {"at": 0, "id": "radio_music", "loop": true, "volume": 0.35, "fade": 2},
-        {"at": 0, "id": "ambient_morning", "loop": true, "volume": 0.3, "fade": 2}
-      ],
-      "lines": [
-        {"type": "say", "who": "RADIO", "text": "…a dziś słonecznie, minus dwa stopnie. Dobrego dnia."},
-        {"type": "thought", "text": "Radio mówiło prawdę. Pierwszy raz od bardzo dawna."},
+        {"type": "say", "who": "KASIA", "text": "Znowu? Masz, jedz, bo ci wszystko zjem."},
         {"type": "say", "who": "JA", "text": "Przepraszam. Za tamto. W piwnicy."},
         {"type": "pause", "duration": 2},
-        {"type": "say", "who": "KASIA", "text": "Miałam siedem lat. Wiesz, co pamiętam? Że to ty mnie znalazłeś."}
-      ]
-    },
-    {
-      "id": "lustro",
-      "bg": "bg_dom_przedpokoj",
-      "color": [140, 112, 84],
-      "overlay": "cut_lustro",
-      "palette": "warm",
-      "camera": {"zoom_from": 1.0, "zoom_to": 1.25, "focus": [240, 150], "duration": 14},
-      "fade_in": 1.5,
-      "fade_out": 2.5,
-      "start": 3.0,
-      "gap": 0.6,
-      "hold": 2.0,
-      "props": [
-        {"id": "lustro", "image": "prop_mirror", "pos": [208, 84], "size": [64, 96], "frames": 2, "frame": 0, "label": "lustro", "reflect": true, "hide_if": "cut_lustro"}
-      ],
-      "actors": [
-        {"id": "ja", "sprite": "player", "x": 226, "facing": 1, "frame": 9, "label": "ja", "hide_if": "cut_lustro"},
-        {"id": "kasia", "sprite": "siostra", "x": 254, "facing": -1, "frame": 0, "label": "siostra", "hide_if": "cut_lustro"}
-      ],
-      "sfx": [
-        {"at": 0, "id": "radio_music", "loop": true, "volume": 0.0, "fade": 2},
-        {"at": 0, "id": "ambient_morning", "loop": true, "volume": 0.15, "fade": 3},
-        {"at": 0, "id": "music_ending", "loop": true, "volume": 0.8, "fade": 4}
-      ],
-      "lines": [
+        {"type": "say", "who": "KASIA", "text": "Miałam siedem lat. Wiesz, co pamiętam? Że to ty mnie znalazłeś."},
         {"type": "caption", "text": "Czy na pewno jestem tu sam?", "hold": 2},
         {"type": "caption", "text": "Nie. Nigdy nie byłem.", "hold": 3.5}
       ]

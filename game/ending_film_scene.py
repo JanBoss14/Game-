@@ -1,25 +1,23 @@
-"""Film końcowy po prawdziwym zakończeniu: pokój nr 7, ciemność, pobudka, siostra, śniadanie, lustro, napisy.
+"""Film końcowy po prawdziwym zakończeniu, z oczu bohatera: budzi się we własnym łóżku, siostra przynosi śniadanie.
 
 Ujęcia, linie tekstu, dźwięki i zdarzenia są w data/ending_film.json; ten plik tylko je odgrywa.
 Ujęcie trwa tyle, ile jego linie (pisanie + czas na przeczytanie), ale nie krócej niż `dur`.
 Enter/Spacja dopisuje bieżącą linię albo przechodzi dalej, przytrzymanie Esc przez 1 s pomija film.
-Brak grafiki = prostokąt zastępczy (nakładki `cut_*` są opcjonalne), brak dźwięku = cisza.
+Brak grafiki = prostokąt zastępczy (rekwizyty z `optional` mają zamiennik rysowany w kodzie), brak dźwięku = cisza.
 """
 import json
+import math
 
 import pygame
 
-from .engine import assets, audio, lighting, postfx
+from .engine import assets, audio, postfx
 from .engine.config import DATA_DIR, FLOOR_Y, HEIGHT, WIDTH
 from .engine.scene import Scene
-from .mechanics.player import CELL
 from .prologue_scene import clamp, ease, lerp
 from .ui.dialogue_box import BOX, draw_box
 from .ui.textwrap import wrap_text
 
 SKIP_HOLD = 1.0  # tyle sekund trzeba trzymać Esc
-SPRITE_FRAMES = {"player": 11, "siostra": 8}
-WALK = (2, 8)  # klatki chodu w arkuszu postaci (jak u gracza)
 
 
 def load_ending_film() -> dict:
@@ -38,6 +36,7 @@ class Shot:
         self.li = 0          # indeks bieżącej linii
         self.lt = 0.0        # czas od początku bieżącej linii
         self.done = 0        # ile linii już się skończyło
+        self.done_at = {0: 0.0}  # liczba skończonych linii -> kiedy
         self.end_t = None    # czas końca ostatniej linii
         self.fired: set[int] = set()
         self.events: dict[str, tuple[float, dict]] = {}
@@ -84,6 +83,7 @@ class Shot:
     def _next_line(self, skip_gap: bool = False) -> None:
         self.li += 1
         self.done = self.li
+        self.done_at[self.done] = self.t
         self.lt = -0.15 if skip_gap else -self.gap
         if self.li >= len(self.lines):
             self.end_t = self.t
@@ -112,7 +112,8 @@ class Shot:
 
     def _due(self, cue: dict) -> bool:
         if "at_line" in cue:
-            return self.done >= cue["at_line"]
+            n = cue["at_line"]
+            return self.done >= n and self.t >= self.done_at.get(n, 0.0) + cue.get("delay", 0)
         return self.t >= cue.get("at", 0)
 
     def _cues(self) -> None:
@@ -142,7 +143,7 @@ class Shot:
                 self.frames[ev["prop"]] = ev.get("frame", 0)
 
     def progress(self, name: str) -> float | None:
-        """0..1 postępu zdarzenia (np. flashlight_fade, walk aktora); None, jeśli jeszcze nie ruszyło."""
+        """0..1 postępu zdarzenia (np. walk aktora); None, jeśli jeszcze nie ruszyło."""
         if name not in self.events:
             return None
         t0, ev = self.events[name]
@@ -152,13 +153,26 @@ class Shot:
         return {c["id"] for c in self.data.get("sfx", []) if c.get("loop")}
 
 
+def keyframes(points, t: float, default: float = 1.0) -> float:
+    """Wartość z listy [[czas, wartość], ...] w chwili t (liniowo między punktami)."""
+    if not points:
+        return default
+    if t <= points[0][0]:
+        return points[0][1]
+    for (t0, v0), (t1, v1) in zip(points, points[1:]):
+        if t < t1:
+            return lerp(v0, v1, ease((t - t0) / max(0.01, t1 - t0)))
+    return points[-1][1]
+
+
 class FilmRenderer:
-    """Rysuje klatkę ujęcia na powierzchni 480x270: tło, rekwizyty, postacie, światło, kamera, paleta."""
+    """Rysuje klatkę ujęcia na powierzchni 480x270 z oczu bohatera: tło, rekwizyty, postacie, powieki,
+    rozmycie, kamera i paleta."""
 
     def __init__(self, film: dict):
         self.film = film
         self.stage = pygame.Surface((WIDTH, HEIGHT))
-        self.lightmap = lighting.LightMap()
+        self._lids: dict[int, pygame.Surface] = {}
 
     def warmth(self, shot: Shot) -> float:
         pal = shot.data.get("palette", "cold")
@@ -174,83 +188,79 @@ class FilmRenderer:
         stage.fill(tuple(d.get("color", (0, 0, 0))))
         if d.get("bg"):
             stage.blit(assets.image(d["bg"], (WIDTH, HEIGHT), tuple(d.get("color", (40, 40, 40))), d["bg"]), (0, 0))
-        overlay = d.get("overlay")
-        has_overlay = bool(overlay) and assets.exists(overlay)
-        props = [p for p in d.get("props", []) if not (has_overlay and p.get("hide_if") == overlay)]
-        actors = [a for a in d.get("actors", []) if not (has_overlay and a.get("hide_if") == overlay)]
-        for prop in props:
-            self._prop(stage, shot, prop, actors)
-        for actor in actors:
-            spr, x = self._actor(shot, actor)
-            stage.blit(spr, (int(x) - CELL[0] // 2, FLOOR_Y - CELL[1]))
-        if has_overlay:
-            img = assets.image(overlay, (WIDTH, HEIGHT))
-            if "overlay_alpha" in d:
-                img = img.copy()
-                img.set_alpha(int(255 * d["overlay_alpha"]))
-            stage.blit(img, (0, 0))
-        if "light" in d:
-            self._light(stage, shot, d["light"])
+        props = d.get("props", [])
+        for prop in (p for p in props if not p.get("front")):
+            self._prop(stage, shot, prop)
+        for actor in d.get("actors", []):
+            self._actor(stage, shot, actor)
+        for prop in (p for p in props if p.get("front")):  # bliżej oczu niż postacie, np. kołdra
+            self._prop(stage, shot, prop)
         self._camera(surface, shot)
+        blur = keyframes(d.get("blur"), shot.t, 0.0)
+        if blur > 0.02:
+            f = 1 + blur * 7
+            small = pygame.transform.smoothscale(surface, (int(WIDTH / f), int(HEIGHT / f)))
+            surface.blit(pygame.transform.smoothscale(small, (WIDTH, HEIGHT)), (0, 0))
         self._palette(surface, self.warmth(shot), shot.t)
+        self._eyes(surface, keyframes(d.get("eyes"), shot.t, 1.0))
 
-    def _prop(self, stage, shot, prop, actors) -> None:
+    def _prop(self, stage, shot, prop) -> None:
+        if prop.get("image") and prop.get("optional") and not assets.exists(prop["image"]):
+            prop = prop.get("fallback")
+            if not prop:
+                return
+        x, y = prop["pos"]
         size = tuple(prop.get("size", (32, 32)))
+        if "shape" in prop:  # prosty kształt rysowany w kodzie (gdy nie ma grafiki)
+            for k, color in enumerate(prop.get("colors", [prop.get("color", (90, 90, 90))])):
+                rect = pygame.Rect(x, y + k * 6, size[0], size[1])
+                pygame.draw.ellipse(stage, tuple(color), rect)
+            return
         n = prop.get("frames", 1)
         frames = assets.frames(prop["image"], size, n, (110, 96, 80), prop.get("label"))
-        img = frames[shot.frames.get(prop.get("id"), prop.get("frame", 0)) % n]
-        x, y = prop["pos"]
-        stage.blit(img, (x, y))
-        if prop.get("reflect"):  # lustro: odbicie postaci, które stoją przed nim
-            glass = pygame.Rect(x + 5, y + 6, size[0] - 10, size[1] - 14)
-            stage.fill((44, 46, 52), glass)
-            scale = glass.height * 0.8 / CELL[1]
-            for actor in actors:
-                spr, ax = self._actor(shot, actor)
-                spr = pygame.transform.scale(spr, (int(CELL[0] * scale), int(CELL[1] * scale)))
-                spr.set_alpha(200)
-                gx = glass.centerx + (ax - glass.centerx) * 0.8 - spr.get_width() // 2
-                stage.set_clip(glass)
-                stage.blit(spr, (int(gx), glass.bottom - spr.get_height()))
-                stage.set_clip(None)
+        stage.blit(frames[shot.frames.get(prop.get("id"), prop.get("frame", 0)) % n], (x, y))
 
-    def _actor(self, shot, actor) -> tuple[pygame.Surface, float]:
-        name = actor["sprite"]
-        count = SPRITE_FRAMES.get(name, 8)
-        frames = assets.frames(name, CELL, count, (150, 110, 90) if name != "player" else (170, 60, 60),
-                               actor.get("label"))
-        x = actor.get("x", WIDTH // 2)
-        frame = actor.get("frame", 0)
+    def _actor(self, stage, shot, actor) -> None:
+        """Postać z jednego obrazu (`image`, `size`); `x` to środek, `y` to stopy, `scale` to wielkość.
+        Zdarzenie `walk` przesuwa ją do `to`/`y_to` i skaluje do `scale_to` (podchodzi do kamery)."""
+        x, y, scale = actor.get("x", WIDTH // 2), actor.get("y", FLOOR_Y), actor.get("scale", 1.0)
         k = shot.progress(actor.get("id", ""))
-        if k is not None:
+        bob = 0.0
+        if k is None:
+            if actor.get("hidden_until_walk"):
+                return
+        else:
             _, ev = shot.events[actor["id"]]
-            x = lerp(x, ev.get("to", x), k)
+            e = ease(k)
+            x, y = lerp(x, ev.get("to", x), e), lerp(y, ev.get("y_to", y), e)
+            scale = lerp(scale, ev.get("scale_to", scale), e)
             if k < 1:
-                frame = WALK[0] + int(shot.t * 10) % (WALK[1] - WALK[0])
-        spr = frames[frame % count]
-        if actor.get("facing", 1) < 0:
-            spr = pygame.transform.flip(spr, True, False)
-        return spr, x
+                bob = abs(math.sin(shot.t * 5.5)) * 2 * scale  # kroki
+        w, h = actor.get("size", (40, 84))
+        scale = round(scale * 20) / 20  # rozmiary w cache, więc w krokach
+        size = (max(1, int(w * scale)), max(1, int(h * scale)))
+        img = assets.image(actor["image"], size, (150, 110, 90), actor.get("label"))
+        stage.blit(img, (int(x - img.get_width() / 2), int(y - img.get_height() - bob)))
 
-    def _light(self, stage, shot, light) -> None:
-        lm = self.lightmap
-        lm.begin(tuple(light.get("ambient", (40, 40, 40))))
-        fl = light.get("flashlight")
-        if fl:
-            k = shot.progress("flashlight_fade")
-            level = 1.0 if k is None else 1.0 - ease(k)
-            level = round(level * 20) / 20  # stożki są w cache, więc w krokach
-            if level > 0:
-                hx, hy = fl["pos"]
-                lm.add(lighting.radial(20, (150, 140, 120)), (hx - 20, hy - 20), level)
-                length = max(40, int(250 * (0.4 + 0.6 * level)))
-                c = lighting.cone(length=length, level=level)
-                if fl.get("facing", 1) > 0:
-                    lm.add(c, (hx, hy - c.get_height() // 2))
-                else:
-                    cl = lighting.cone_left(length=length, level=level)
-                    lm.add(cl, (hx - cl.get_width(), hy - cl.get_height() // 2))
-        lm.apply(stage)
+    def _eyes(self, surface, aperture: float) -> None:
+        """Powieki: 0 = zamknięte (czerń), 1 = otwarte. Miękka elipsa jak przy budzeniu się."""
+        level = int(clamp(aperture) * 24 + 0.5)
+        if level >= 24:
+            return
+        if level <= 0:
+            surface.fill((0, 0, 0))
+            return
+        if level not in self._lids:
+            lid = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+            lid.fill((0, 0, 0, 255))
+            open_h = HEIGHT * 1.5 * level / 24
+            for n in range(10, -1, -1):  # od zewnątrz do środka coraz przezroczyściej
+                k = n / 10
+                rect = pygame.Rect(0, 0, int(WIDTH * 1.5 * (1 - 0.35 * k)), max(1, int(open_h * (1 - 0.6 * k))))
+                rect.center = (WIDTH // 2, HEIGHT // 2)
+                pygame.draw.ellipse(lid, (0, 0, 0, int(255 * k)), rect)
+            self._lids[level] = lid
+        surface.blit(self._lids[level], (0, 0))
 
     def _camera(self, surface, shot) -> None:
         cam = shot.data.get("camera")
@@ -262,6 +272,7 @@ class FilmRenderer:
         w, h = int(WIDTH / zoom), int(HEIGHT / zoom)
         fx, fy = cam.get("focus", (WIDTH // 2, HEIGHT // 2))
         fx += cam.get("pan_x", 0) * k
+        fy += cam.get("pan_y", 0) * k
         x = int(clamp(fx - w / 2, 0, WIDTH - w))
         y = int(clamp(fy - h / 2, 0, HEIGHT - h))
         crop = self.stage.subsurface((x, y, w, h))

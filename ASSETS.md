@@ -35,23 +35,19 @@ Panorama miasta, bloki i autobus są rysowane w kodzie.
 Dźwięk: `assets/audio/jumpscare.ogg`.
 
 ## Film końcowy (opcjonalne, `data/ending_film.json`)
-Film działa bez tych plików: brak tła = prostokąt zastępczy z etykietą, brak nakładki `cut_*` = samo tło z
-rekwizytami i postaciami, brak `siostra.png` = prostokąt. Styl ciepłych scen: „dark pixel art, 2D side view, same art
-style as a grimy Soviet panel block horror game, but this is a cozy, warm, clean family apartment on a sunny winter
-morning, golden morning light through the window, soft warm palette, Lone Survivor style”. Generuj 1920x1088.
+Film jest z pierwszej osoby: bohater leży w łóżku i patrzy w stronę drzwi swojego pokoju. Działa bez tych plików:
+brak tła lub siostry = prostokąt zastępczy z etykietą, brak kołdry = kształt rysowany w kodzie. Styl: „dark pixel art,
+first person view, same art style as a grimy Soviet panel block horror game, but this is a cozy, warm, clean family
+apartment on a sunny winter morning, golden morning light through the window, soft warm palette, Lone Survivor style”.
 
-| Plik | Wymiar (gra) | Opis |
-|---|---|---|
-| `images/bg_dom_pokoj.png` | 480x270 | pokój nastolatka: łóżko po lewej, okno ze śniegiem w słońcu, plakaty, półka, kaloryfer ze skarpetkami, drzwi po prawej z wyblakłą naklejką „7” |
-| `images/bg_dom_kuchnia.png` | 480x270 | mała jasna kuchnia, stół z ceratą w kratkę, dwa kubki i kanapki, okno ze słońcem (radio na parapecie rysuje gra z `prop_radio`) |
-| `images/bg_dom_przedpokoj.png` | 480x270 | ciepły przedpokój z wieszakiem na kurtki i dużym lustrem na ścianie |
-| `images/cut_blok_noc.png` | 480x270 | blok w nocy, śnieg, jedno zapalone okno (zimna paleta); gra pokazuje go przygaszonego |
-| `images/cut_pobudka.png` | 480x270 | `bg_dom_pokoj` z bohaterem w łóżku i siostrą z tacą (kakao, kanapki) w drzwiach; zastępuje rekwizyty i sprite siostry |
-| `images/cut_lustro.png` | 480x270 | lustro w przedpokoju z odbiciem bohatera i siostry, uśmiechniętych |
-| `sprites/siostra.png` | 32x56 | młodsza siostra, ok. 15–16 lat, ciepły sweter, bez latarki; idle 2 + walk 6 w jednym wierszu (256x56) |
+| Plik | Wymiar (gra) | Generuj | Opis |
+|---|---|---|---|
+| `images/fp_pokoj.png` | 480x270 | 1920x1088 | pokój nastolatka widziany z łóżka: na wprost drzwi z wyblakłą naklejką „7” (gra rysuje na nich `prop_door` w x=300, podłoga na y=200), okno ze śniegiem w słońcu, plakaty, półka, kaloryfer ze skarpetkami; u góry kawałek sufitu (kamera zaczyna od sufitu) |
+| `images/fp_koldra.png` | 480x80 | 1920x320 | brzeg kołdry na pierwszym planie, u dołu ekranu, przezroczyste tło nad kołdrą |
+| `images/fp_siostra.png` | 40x84 (gra powiększa do ok. 128x269) | 1024x1024 na zielonym tle | młodsza siostra, ok. 15–16 lat, ciepły sweter, przodem do patrzącego, trzyma tacę z kubkiem kakao i talerzem kanapek, uśmiech |
 
 Dźwięki filmu (`assets/audio/`, generowane w `tools/gen_audio.py`): `music_ending` (pozytywka, pętla),
-`ambient_morning` (ptaki i zegar, pętla), `radio_music` (muzyka z radia i komunikat, pętla), `door_knock`, `cups`.
+`ambient_morning` (ptaki i zegar, pętla), `door_knock`, `cups`.
 
 ## Sprite'y postaci (`assets/sprites/`)
 | Plik | Komórka | Klatki (w jednym wierszu) | Razem |

@@ -292,7 +292,7 @@ def jumpscare_sound():
 
 
 def ending_film_sounds():
-    """Dźwięki filmu końcowego: pozytywka, poranek (ptaki, zegar), radio z muzyką, pukanie, kubki."""
+    """Dźwięki filmu końcowego: pozytywka, poranek (ptaki, zegar), pukanie, kubki."""
     S, L = {}, {}
     # pozytywka: walc w a-moll / C-dur, szarpane metalowe języczki
     beat = 0.5
@@ -328,21 +328,6 @@ def ending_film_sounds():
             chirp = np.sin(2 * np.pi * (base + 1800 * tt / ln * g.choice((-1, 1))) * tt) * np.hanning(len(tt))
             place(x, chirp * 0.12, at + j * g.uniform(0.1, 0.18))
     L["ambient_morning"] = seamless(reverb(x, 0.8, 0.2)[: sec * SR], 1.0)
-    # radio: ciepła muzyka i krótki komunikat spikera, przez głośniczek
-    sec = 32
-    x = np.zeros(sec * SR)
-    chords = [(261.6, 329.6, 392.0), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (196.0, 246.9, 293.7)]
-    step = 0.3
-    for i in range(int((sec - 4.5) / step)):
-        ch = chords[(i // 8) % len(chords)]
-        f = ch[i % 3] * (2 if (i // 3) % 2 else 1)
-        place(x, (sine(f, 0.6) + 0.3 * sine(f * 2, 0.6)) * env_exp(int(0.6 * SR), 0.18) * 0.18, 4.5 + i * step)
-        if i % 8 == 0:
-            place(x, sine(ch[0] / 2, 2.4) * adsr(int(2.4 * SR), 0.05, 0.3, 0.6, 0.8) * 0.14, 4.5 + i * step)
-    place(x, voice_garble(3.2, 630, 150) * 0.5, 0.6)
-    x = band(x, 280, 3600)
-    x = M(x, band(noise(sec, 631), 1000, 6000) * 0.012)
-    L["radio_music"] = seamless(x, 0.5)
     # pukanie w drewniane drzwi pokoju
     kn = np.zeros(int(1.4 * SR))
     for i, at in enumerate((0.0, 0.28, 0.56)):
