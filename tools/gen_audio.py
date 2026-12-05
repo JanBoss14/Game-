@@ -291,6 +291,71 @@ def jumpscare_sound():
     return reverb(M(scream, boom), 1.4, 0.35)
 
 
+def ending_film_sounds():
+    """Dźwięki filmu końcowego: pozytywka, poranek (ptaki, zegar), radio z muzyką, pukanie, kubki."""
+    S, L = {}, {}
+    # pozytywka: walc w a-moll / C-dur, szarpane metalowe języczki
+    beat = 0.5
+    tune = [(69, 3), (72, 1), (76, 2), (74, 3), (72, 1), (71, 2), (72, 3), (69, 1), (67, 2), (69, 6),
+            (64, 3), (67, 1), (72, 2), (71, 3), (69, 1), (67, 2), (65, 3), (69, 1), (72, 2), (71, 6),
+            (69, 3), (72, 1), (76, 2), (77, 3), (76, 1), (74, 2), (72, 3), (74, 1), (71, 2), (69, 6)]
+    length = sum(n for _, n in tune) * beat
+    x = np.zeros(int((length + 2) * SR))
+    at = 0.0
+    for i, (m, n) in enumerate(tune):
+        f = 440 * 2 ** ((m - 69) / 12)
+        ln = 2.2
+        tine = (sine(f, ln) + 0.25 * sine(f * 3.93, ln) * env_exp(int(ln * SR), 0.05) + 0.1 * sine(f * 2, ln))
+        place(x, tine * env_exp(int(ln * SR), 0.6) * 0.3, at)
+        if n >= 3:  # bas co takt
+            fb = f / 4
+            place(x, sine(fb, ln) * env_exp(int(ln * SR), 0.8) * 0.12, at)
+        at += n * beat
+    x = reverb(x, 1.8, 0.35)[: int(length * SR)]
+    L["music_ending"] = seamless(x, 1.0)
+    # poranek: tykanie zegara, ptaki za oknem, cichy pokój
+    sec = 16
+    x = room_tone(sec, 600) * 0.15
+    for i in range(sec * 2):
+        place(x, click(0.02, 5000, 1800, 610 + i) * (0.22 if i % 2 else 0.16), i * 0.5)
+    g = np.random.default_rng(620)
+    for k in range(14):
+        at = g.uniform(0.2, sec - 1.0)
+        base = g.uniform(2600, 4200)
+        for j in range(g.integers(2, 5)):
+            ln = g.uniform(0.06, 0.14)
+            tt = t_axis(ln)
+            chirp = np.sin(2 * np.pi * (base + 1800 * tt / ln * g.choice((-1, 1))) * tt) * np.hanning(len(tt))
+            place(x, chirp * 0.12, at + j * g.uniform(0.1, 0.18))
+    L["ambient_morning"] = seamless(reverb(x, 0.8, 0.2)[: sec * SR], 1.0)
+    # radio: ciepła muzyka i krótki komunikat spikera, przez głośniczek
+    sec = 32
+    x = np.zeros(sec * SR)
+    chords = [(261.6, 329.6, 392.0), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (196.0, 246.9, 293.7)]
+    step = 0.3
+    for i in range(int((sec - 4.5) / step)):
+        ch = chords[(i // 8) % len(chords)]
+        f = ch[i % 3] * (2 if (i // 3) % 2 else 1)
+        place(x, (sine(f, 0.6) + 0.3 * sine(f * 2, 0.6)) * env_exp(int(0.6 * SR), 0.18) * 0.18, 4.5 + i * step)
+        if i % 8 == 0:
+            place(x, sine(ch[0] / 2, 2.4) * adsr(int(2.4 * SR), 0.05, 0.3, 0.6, 0.8) * 0.14, 4.5 + i * step)
+    place(x, voice_garble(3.2, 630, 150) * 0.5, 0.6)
+    x = band(x, 280, 3600)
+    x = M(x, band(noise(sec, 631), 1000, 6000) * 0.012)
+    L["radio_music"] = seamless(x, 0.5)
+    # pukanie w drewniane drzwi pokoju
+    kn = np.zeros(int(1.4 * SR))
+    for i, at in enumerate((0.0, 0.28, 0.56)):
+        place(kn, thump(0.16, 150, 0.9, 2200, 640 + i), at, 1.0 if i < 2 else 0.8)
+    S["door_knock"] = reverb(kn, 0.5, 0.2)
+    # kubki stawiane na stole
+    cu = np.zeros(int(1.6 * SR))
+    place(cu, M(metal_hit(0.6, (1870, 2950, 4310), 0.09, 650) * 0.5, thump(0.08, 210, 0.6, 3000, 651) * 0.6), 0.0)
+    place(cu, M(metal_hit(0.6, (1720, 2810, 4090), 0.08, 652) * 0.4, thump(0.08, 190, 0.6, 3000, 653) * 0.5), 0.45)
+    S["cups"] = reverb(cu, 0.5, 0.2)
+    return S, L
+
+
 def build():
     S = {}
     S["step"] = M(thump(0.16, 65, 0.7, 2500, 1), click(0.05, 5000, 1500, 2) * 0.3)
@@ -476,6 +541,9 @@ def build():
     x = (sine(lambda tt: 46 + 0.6 * np.sin(2 * np.pi * 0.07 * tt), 15) + 0.6 * sine(69.3, 15) + 0.3 * sine(97.9, 15)) * 0.3
     x += wind(15, 470, 80, 400, 0.3) * 0.3
     L["ending_bad"] = seamless(reverb(x, 2.0, 0.4)[: len(t)], 1.0)
+    fs, fl = ending_film_sounds()
+    S.update(fs)
+    L.update(fl)
     return S, L
 
 

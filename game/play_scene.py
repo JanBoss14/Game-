@@ -405,9 +405,13 @@ class PlayScene(Scene):
             audio.loop("heartbeat", 0.0, 1.0)
             if self.ending_t > 2.2:
                 from .ending_scene import EndingScene
+                from .ending_film_scene import EndingFilmScene
                 for name in AMBIENT_SOUNDS:
                     audio.loop(name, 0.0, 1.0)
-                self.app.switch(EndingScene, kind=self.ending_kind)
+                if self.ending_kind == "good":  # prawdziwe zakończenie: film końcowy
+                    self.app.switch(EndingFilmScene)
+                else:
+                    self.app.switch(EndingScene, kind=self.ending_kind)
             return
         if self.paused:
             self._update_pause(inp)

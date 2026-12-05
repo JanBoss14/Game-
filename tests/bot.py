@@ -213,8 +213,8 @@ def playthrough(good=True, log=False, seed=7):
         b.use("kasia")
     b.wait(3.0)
     name = b.app.scene.__class__.__name__
-    assert name == "EndingScene", name
-    kind = b.app.scene.kind
+    assert name in ("EndingScene", "EndingFilmScene"), name
+    kind = "good" if name == "EndingFilmScene" else b.app.scene.kind  # prawdziwe zakończenie = film końcowy
     return b, kind
 
 

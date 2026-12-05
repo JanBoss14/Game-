@@ -8,6 +8,7 @@ BOX = pygame.Rect((WIDTH - 440) // 2, HEIGHT - 66, 440, 58)
 MAX_LINES = 3
 LINE_H = 13
 CPS = 52
+TEXT = (226, 222, 210)
 
 
 class DialogueBox:
@@ -63,22 +64,29 @@ class DialogueBox:
         if not self.pages:
             return
         lines, speaker = self.pages[0]
-        a = min(1.0, self.open_t * 8)
-        rect = BOX.move(0, int((1 - a) * 8))
-        panel = assets.image("dialogue_box", BOX.size, (14, 14, 18))
-        surface.blit(panel, rect.topleft)
-        if not assets.exists("dialogue_box"):
-            pygame.draw.rect(surface, (70, 66, 60), rect, 1)
-        if speaker:
-            tag = assets.text(speaker, (220, 120, 90), 10)
-            pygame.draw.rect(surface, (14, 14, 18), (rect.x + 8, rect.y - 9, tag.get_width() + 8, 12))
-            surface.blit(tag, (rect.x + 12, rect.y - 10))
-        shown = int(self.t * CPS)
-        for i, line in enumerate(lines):
-            part = line[:max(0, shown)]
-            shown -= len(line)
-            if part:
-                surface.blit(assets.text(part, (226, 222, 210), 10), (rect.x + 12, rect.y + 7 + i * LINE_H))
+        hint = None
         if not self.typing and int(self.open_t * 2.5) % 2 == 0:
-            more = assets.text("[E]" if len(self.pages) == 1 else "[E] dalej", (150, 146, 136), 10)
-            surface.blit(more, (rect.right - more.get_width() - 8, rect.bottom - more.get_height() - 3))
+            hint = "[E]" if len(self.pages) == 1 else "[E] dalej"
+        draw_box(surface, lines, int(self.t * CPS), speaker, min(1.0, self.open_t * 8), hint=hint)
+
+
+def draw_box(surface: pygame.Surface, lines: list[str], shown: int, speaker: str | None = None,
+             open_a: float = 1.0, color=TEXT, hint: str | None = None) -> None:
+    """Okno dialogowe na dole ekranu: `shown` pierwszych znaków z `lines` (też dla filmu końcowego)."""
+    rect = BOX.move(0, int((1 - open_a) * 8))
+    panel = assets.image("dialogue_box", BOX.size, (14, 14, 18))
+    surface.blit(panel, rect.topleft)
+    if not assets.exists("dialogue_box"):
+        pygame.draw.rect(surface, (70, 66, 60), rect, 1)
+    if speaker:
+        tag = assets.text(speaker, (220, 120, 90), 10)
+        pygame.draw.rect(surface, (14, 14, 18), (rect.x + 8, rect.y - 9, tag.get_width() + 8, 12))
+        surface.blit(tag, (rect.x + 12, rect.y - 10))
+    for i, line in enumerate(lines):
+        part = line[:max(0, shown)]
+        shown -= len(line)
+        if part:
+            surface.blit(assets.text(part, color, 10), (rect.x + 12, rect.y + 7 + i * LINE_H))
+    if hint:
+        more = assets.text(hint, (150, 146, 136), 10)
+        surface.blit(more, (rect.right - more.get_width() - 8, rect.bottom - more.get_height() - 3))

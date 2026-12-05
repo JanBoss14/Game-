@@ -37,6 +37,17 @@ python tools/render_prologue.py prolog.mp4             # 1920x1080 (wymaga ffmpe
 python tools/render_prologue.py prolog.mp4 --scale 2   # 960x540, mniejszy plik
 ```
 
+## Film końcowy (wersja 2D)
+Po prawdziwym zakończeniu (co najmniej 6 notatek, łóżko za drzwiami nr 7) leci film końcowy, ok. 3 minut: pokój nr 7,
+monolog w ciemności, pobudka w ciepłym domu, siostra, śniadanie, lustro z dwiema postaciami i napisy końcowe, potem
+ekran tytułowy. Złe zakończenie zostaje bez zmian. Enter/Spacja dopisuje linię albo przechodzi dalej, przytrzymanie Esc
+przez 1 s pomija film (w napisach: wraca do menu). Ujęcia, teksty, dźwięki i zdarzenia są w `data/ending_film.json`,
+odtwarzacz w `game/ending_film_scene.py`. Podgląd bez przechodzenia gry:
+```
+python main.py --film
+```
+Film działa bez nowych grafik (brakujące tła to prostokąty zastępcze); lista grafik do wygenerowania jest w `ASSETS.md`.
+
 ## Jumpscare'y
 Trzy „zasłużone” momenty, w 2D i 3D, zawsze po działaniu gracza i w ciemności: złapanie przez Widmo (twarz rzuca się
 na ekran przed planszą złapania), spojrzenie w lustro przy zgaszonej latarce (raz na grę) i przepięcie przy złej
